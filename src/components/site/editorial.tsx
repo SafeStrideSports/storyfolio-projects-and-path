@@ -2,13 +2,15 @@ import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import type { Project } from '@/content/site';
 import { Arrow } from './layout';
+import { photos } from '@/content/photos';
 
 export function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: ReactNode; description: string }) {
   return <div className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="intro-description">{description}</p></div>;
 }
 
 export function Portrait({ compact = false }: { compact?: boolean }) {
-  return <figure className={`portrait ${compact ? 'portrait-compact' : ''}`}><div className="portrait-reserved" role="img" aria-label="Reserved space for a personal photograph of Dev Lochan"><span className="portrait-corner">A PERSONAL PERSPECTIVE</span><span className="portrait-monogram">DL<span>.</span></span><span className="portrait-note">PERSONAL PHOTOGRAPH<br />TO BE ADDED</span><span className="portrait-number">01 / DEV LOCHAN</span></div><figcaption><span>Dev Lochan</span><span>Medical student · Researcher · Founder</span></figcaption></figure>;
+  const photo = compact ? photos.outdoor : photos.medical;
+  return <figure className={`portrait ${compact ? 'portrait-compact' : ''}`}><div className="portrait-photo"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchPriority="high" /></div><figcaption><span>Dev Lochan</span><span>Medical student · Researcher · Founder</span></figcaption></figure>;
 }
 
 export function ProjectVisual({ project }: { project: Project }) {

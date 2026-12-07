@@ -36,3 +36,5 @@ use the editor.
 - Keep an approved CV download absent until a public document exists; do not ship a misleading download button.
 - Use semantic ivory, charcoal and forest tokens in `src/styles.css`; reserved photo spaces must never imply a fictional portrait is authentic.
 - Preserve trailing slashes in the router; directory-style static export requests must not enter URL normalization loops.
+
+- Reference uploaded photography through `src/content/photos.ts` and CDN pointer files; preserve original appearance and keep intrinsic dimensions to prevent layout shifts.

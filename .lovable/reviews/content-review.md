@@ -14,5 +14,5 @@ The supplied brief is the primary source for personal background. No publication
 - Summer 2026 fellowship and anticipated MD class of 2029 use the supplied brief. Exact education dates, laboratory roles and specific projects require an approved résumé.
 - Three-time ISEF finalist, Society for Science guest speaking, IndiYouth role progression, and remaining leadership experience use the brief. Confirm dates and source links in the approved résumé.
 - No residential address, phone number or private email included. LinkedIn is the public contact method.
-- Photography and public CV are awaiting uploads. Publications, posters, presentations and future writing are deliberately empty rather than fabricated.
+- User-supplied medical headshot, outdoor portrait and speaking photo are included. No specific speaking event is attributed to the photo. The Gemini-generated portrait and duplicate cutout were not used. Public CV is awaiting upload. Publications, posters, presentations and future writing are deliberately empty rather than fabricated.
 - First-person About narrative is editorial copy drafted from the brief; review wording before publication.
