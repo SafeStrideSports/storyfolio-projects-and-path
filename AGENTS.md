@@ -38,3 +38,5 @@ use the editor.
 - Preserve trailing slashes in the router; directory-style static export requests must not enter URL normalization loops.
 
 - Reference uploaded photography through `src/content/photos.ts` and CDN pointer files; preserve original appearance and keep intrinsic dimensions to prevent layout shifts.
+
+- Keep reviewed CV data in `src/content/public-cv.json` and regenerate its fixed PDF with `scripts/generate-public-cv.py`; upload a fresh asset pointer after approved content changes.

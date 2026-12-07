@@ -1,0 +1,25 @@
+{
+  "name": "Dev Lochan",
+  "subtitle": "Medical student | Biomedical researcher | Technology founder",
+  "updated": "December 2026",
+  "sections": [
+    {"title":"Education", "entries":[
+      {"title":"Penn State College of Medicine", "context":"Doctor of Medicine — anticipated class of 2029", "description":"Current medical student."},
+      {"title":"Penn State | Schreyer Honors College", "context":"Bachelor of Science in Biochemistry and Molecular Biology", "description":"Eberly College of Science."}
+    ]},
+    {"title":"Research & Scientific Recognition", "entries":[
+      {"title":"Translational Science Fellowship", "context":"Penn State College of Medicine | Summer 2026", "description":"Biomedical research and translational science."},
+      {"title":"Research Assistant — Brown & Ravnic Laboratories", "context":"Penn State | Research began November 2021", "description":"Biomedical engineering and plastic surgery research involving PLLA-based tissue scaffolds, electrospinning, mesenchymal stem cells, angiogenesis and collagen scaffolding."},
+      {"title":"Regeneron International Science and Engineering Fair", "context":"Three-time finalist | Second Award, Biomedical Engineering, 2021", "description":"Novel shoe design incorporating magnetic levitation and computer vision-based pose estimation."}
+    ]},
+    {"title":"Entrepreneurship & Institutional Leadership", "entries":[
+      {"title":"SafeStride — Founder & CEO", "context":"Since 2024", "description":"Sports technology connecting longitudinal athlete history with source-grounded context for practitioner review."},
+      {"title":"Inaugural Penn State Presidential Intern", "context":"Selected May 2024", "description":"Collaboration across university and College of Medicine leadership to advance academic and clinical synergy."},
+      {"title":"ANANTA — Co-founder | Director of Operations & Finance", "context":"Initiative began December 2020", "description":"Nonprofit leadership, international humanitarian initiatives and hygiene education for children in rural India."}
+    ]},
+    {"title":"Selected Service & Engagement", "entries":[
+      {"title":"Community, University & STEM Leadership", "context":"Selected roles", "description":"Penn State Lion Ambassador and New Member Education Chair; IndiYouth Founder, Executive Director and subsequent Senior Advisor; Health Equity Leadership Scholar; Society for Science guest speaking and STEM advocacy; science fair mentorship, outreach and judging; FIRST Tech Challenge engineering and team leadership; THON and alumni engagement; Schreyer Honors College orientation leadership."}
+    ]}
+  ],
+  "contact": ["https://devlochan.com", "https://www.linkedin.com/in/devlochan/", "https://safestridesports.com/"]
+}

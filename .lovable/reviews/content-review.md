@@ -14,7 +14,7 @@ The supplied brief is the primary source for personal background. No publication
 - Summer 2026 fellowship and anticipated MD class of 2029 use the supplied brief. Exact education dates, laboratory roles and specific projects require an approved résumé.
 - Three-time ISEF finalist, Society for Science guest speaking, IndiYouth role progression, and remaining leadership experience use the brief. Confirm dates and source links in the approved résumé.
 - No residential address, phone number or private email included. LinkedIn is the public contact method.
-- User-supplied medical headshot, outdoor portrait and speaking photo are included. No specific speaking event is attributed to the photo. The Gemini-generated portrait and duplicate cutout were not used. Public CV is awaiting upload. Publications, posters, presentations and future writing are deliberately empty rather than fabricated.
+- User-supplied medical headshot, outdoor portrait and speaking photo are included. No specific speaking event is attributed to the photo. The Gemini-generated portrait and duplicate cutout were not used. A reviewed public CV was approved by the user on December 7, 2026. Publications, posters, presentations and future writing are deliberately empty rather than fabricated.
 - First-person About narrative is editorial copy drafted from the brief; review wording before publication.
 
 
@@ -34,4 +34,7 @@ Source: `Dev_Lochan_Resume_9.28.23_2.docx`, supplied by Dev. Its filename includ
 - “Breakthrough,” clinical rehabilitation outcomes, quantitative humanitarian impact, fundraising figures, volunteer hours, and additional honors are not promoted without further review.
 - ABC News, Good Day PA and Drop the STEM Podcast are mentioned but have no supplied direct links; do not invent media URLs or event dates.
 - No publications, posters, DOIs or presentations are identified in the résumé.
-- Raw Word document is not uploaded as a public asset. Public download awaits approval of a reviewed version or corrected résumé.
+- Raw Word document is not uploaded as a public asset. Public download uses the reviewed version approved by the user, not the raw Word document.
+
+## Reviewed public CV
+User approved preparation of a public CV excluding disputed claims and dates. The generated one-page PDF uses `src/content/public-cv.json`. Visual inspection found no clipping, overlap or glyph issues. Uncertain graduation/end dates are omitted rather than displayed as confirmed.
