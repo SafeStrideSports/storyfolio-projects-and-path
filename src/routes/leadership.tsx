@@ -1,0 +1,6 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { leadership, pageHead } from '@/content/site';
+import { PageIntro, Experience } from '@/components/site/editorial';
+import { Arrow } from '@/components/site/layout';
+export const Route = createFileRoute('/leadership')({ head: () => pageHead('Leadership & Impact', 'Institutional collaboration, humanitarian service, university leadership and STEM advocacy by Dev Lochan.', '/leadership'), component: Leadership });
+function Leadership() { return <div className="wrap"><PageIntro eyebrow="LEADERSHIP & IMPACT" title={<>Progress is<br />a <em>shared effort.</em></>} description="Working across institutions, communities and disciplines—and learning from the people who make that work possible." /><div className="experience-list">{leadership.map(e => <Experience key={e.title} {...e} />)}</div><div className="leadership-service"><p className="eyebrow">BEYOND THE UNIVERSITY</p><h2>Community, at the center.</h2><p>IndiYouth and ANANTA have been important parts of my experience in service and organizational leadership. Their work has shaped how I think about responsibility, mentorship and contributing beyond my immediate surroundings.</p><Link to="/ventures" className="text-link">Explore these initiatives <Arrow /></Link></div></div>; }

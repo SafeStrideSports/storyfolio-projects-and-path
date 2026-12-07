@@ -27,3 +27,19 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Dev Lochan website
+
+Public content lives in `src/content/site.ts`. Shared editorial elements are in `src/components/site/`; colors, typography and layout rules live in `src/styles.css`. Actual personal photography and the approved public CV have not been supplied. Do not replace these with invented material.
+
+### Production and independent static hosting
+
+Run `bun install`, then `bun run build`. All 14 public pages are explicitly prerendered. Upload the **contents of `dist/client/`** to the Hostinger domain's public web directory (typically `public_html`), keeping the directory structure. No Node process, database or paid API is required to serve this output. The host must serve directory `index.html` files. Do not upload `dist/server/`, source files or secrets.
+
+For unknown routes on Apache hosting, use your host's custom error-page setting, or an `.htaccess` with `ErrorDocument 404 /404.html`. A standalone `404.html` is included. Test direct visits and page reloads on deeper URLs after uploading. Hostinger upload, DNS, TLS and devlochan.com domain ownership have not been exercised from this project.
+
+Keep the explicit page list in `vite.config.ts` and `public/sitemap.xml` aligned when adding public pages. Router trailing slashes are preserved so directory-style static URLs and prerender requests do not enter normalization loops.
+
+### Before publication
+
+Review the source notes in `.lovable/reviews/content-review.md`, including SafeStride's Founder / Co-Founder wording and the drafted first-person narrative. Add authentic photographs, an approved public CV, and approved publication/presentation details. Writing intentionally contains no invented articles. Connect the project to GitHub through Lovable's GitHub connection setting if repository synchronization is desired; external connection status has not been verified.

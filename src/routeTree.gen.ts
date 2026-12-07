@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CvRouteImport } from './routes/cv'
+import { Route as LeadershipRouteImport } from './routes/leadership'
+import { Route as MediaRouteImport } from './routes/media'
+import { Route as WritingRouteImport } from './routes/writing'
+import { Route as ResearchIndexRouteImport } from './routes/research/index'
+import { Route as ResearchSlugRouteImport } from './routes/research/$slug'
+import { Route as VenturesIndexRouteImport } from './routes/ventures/index'
+import { Route as VenturesSlugRouteImport } from './routes/ventures/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CvRoute = CvRouteImport.update({
+  id: '/cv',
+  path: '/cv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeadershipRoute = LeadershipRouteImport.update({
+  id: '/leadership',
+  path: '/leadership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WritingRoute = WritingRouteImport.update({
+  id: '/writing',
+  path: '/writing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchIndexRoute = ResearchIndexRouteImport.update({
+  id: '/research/',
+  path: '/research/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchSlugRoute = ResearchSlugRouteImport.update({
+  id: '/research/$slug',
+  path: '/research/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenturesIndexRoute = VenturesIndexRouteImport.update({
+  id: '/ventures/',
+  path: '/ventures/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenturesSlugRoute = VenturesSlugRouteImport.update({
+  id: '/ventures/$slug',
+  path: '/ventures/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cv': typeof CvRoute
+  '/leadership': typeof LeadershipRoute
+  '/media': typeof MediaRoute
+  '/writing': typeof WritingRoute
+  '/research/$slug': typeof ResearchSlugRoute
+  '/ventures/$slug': typeof VenturesSlugRoute
+  '/research/': typeof ResearchIndexRoute
+  '/ventures/': typeof VenturesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cv': typeof CvRoute
+  '/leadership': typeof LeadershipRoute
+  '/media': typeof MediaRoute
+  '/writing': typeof WritingRoute
+  '/research/$slug': typeof ResearchSlugRoute
+  '/ventures/$slug': typeof VenturesSlugRoute
+  '/research': typeof ResearchIndexRoute
+  '/ventures': typeof VenturesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cv': typeof CvRoute
+  '/leadership': typeof LeadershipRoute
+  '/media': typeof MediaRoute
+  '/writing': typeof WritingRoute
+  '/research/$slug': typeof ResearchSlugRoute
+  '/ventures/$slug': typeof VenturesSlugRoute
+  '/research/': typeof ResearchIndexRoute
+  '/ventures/': typeof VenturesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cv'
+    | '/leadership'
+    | '/media'
+    | '/writing'
+    | '/research/$slug'
+    | '/ventures/$slug'
+    | '/research/'
+    | '/ventures/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cv'
+    | '/leadership'
+    | '/media'
+    | '/writing'
+    | '/research/$slug'
+    | '/ventures/$slug'
+    | '/research'
+    | '/ventures'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cv'
+    | '/leadership'
+    | '/media'
+    | '/writing'
+    | '/research/$slug'
+    | '/ventures/$slug'
+    | '/research/'
+    | '/ventures/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  CvRoute: typeof CvRoute
+  LeadershipRoute: typeof LeadershipRoute
+  MediaRoute: typeof MediaRoute
+  WritingRoute: typeof WritingRoute
+  ResearchSlugRoute: typeof ResearchSlugRoute
+  VenturesSlugRoute: typeof VenturesSlugRoute
+  ResearchIndexRoute: typeof ResearchIndexRoute
+  VenturesIndexRoute: typeof VenturesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cv': {
+      id: '/cv'
+      path: '/cv'
+      fullPath: '/cv'
+      preLoaderRoute: typeof CvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leadership': {
+      id: '/leadership'
+      path: '/leadership'
+      fullPath: '/leadership'
+      preLoaderRoute: typeof LeadershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/writing': {
+      id: '/writing'
+      path: '/writing'
+      fullPath: '/writing'
+      preLoaderRoute: typeof WritingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research/': {
+      id: '/research/'
+      path: '/research'
+      fullPath: '/research/'
+      preLoaderRoute: typeof ResearchIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research/$slug': {
+      id: '/research/$slug'
+      path: '/research/$slug'
+      fullPath: '/research/$slug'
+      preLoaderRoute: typeof ResearchSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ventures/': {
+      id: '/ventures/'
+      path: '/ventures'
+      fullPath: '/ventures/'
+      preLoaderRoute: typeof VenturesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ventures/$slug': {
+      id: '/ventures/$slug'
+      path: '/ventures/$slug'
+      fullPath: '/ventures/$slug'
+      preLoaderRoute: typeof VenturesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  CvRoute: CvRoute,
+  LeadershipRoute: LeadershipRoute,
+  MediaRoute: MediaRoute,
+  WritingRoute: WritingRoute,
+  ResearchSlugRoute: ResearchSlugRoute,
+  VenturesSlugRoute: VenturesSlugRoute,
+  ResearchIndexRoute: ResearchIndexRoute,
+  VenturesIndexRoute: VenturesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
