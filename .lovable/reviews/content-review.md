@@ -16,3 +16,22 @@ The supplied brief is the primary source for personal background. No publication
 - No residential address, phone number or private email included. LinkedIn is the public contact method.
 - User-supplied medical headshot, outdoor portrait and speaking photo are included. No specific speaking event is attributed to the photo. The Gemini-generated portrait and duplicate cutout were not used. Public CV is awaiting upload. Publications, posters, presentations and future writing are deliberately empty rather than fabricated.
 - First-person About narrative is editorial copy drafted from the brief; review wording before publication.
+
+
+## Uploaded résumé review — December 7, 2026
+
+Source: `Dev_Lochan_Resume_9.28.23_2.docx`, supplied by Dev. Its filename includes a 2023 date, but its content includes roles beginning in 2024. Do not treat the filename as a reliable revision date or any “Present” entry as confirmation of current employment.
+
+### Incorporated without disputed claims
+- Brown / Ravnic laboratory Research Assistant role and research beginning November 2021. No current end date inferred.
+- SafeStride founding year 2024. The résumé says July 2024, while the earlier LinkedIn result says June 2024; month omitted.
+- ANANTA co-founder and Director of Operations & Finance title; initiative began December 2020. No ongoing status inferred: résumé says Present, while the earlier LinkedIn result ends November 2025.
+- Medical school anticipated class of 2029 and three-time ISEF participation corroborate the supplied brief.
+
+### Held for confirmation
+- The claim of partnerships with 30+ NFL and college football teams is not included in website text or a public download. No independent evidence was supplied, and current company materials describe athlete-history briefing rather than proven injury prevention.
+- Lion Ambassadors starts December 2022 in the résumé versus January 2023 in the earlier LinkedIn result; résumé says Present, while LinkedIn ends May 2025. Specific months/current status remain omitted.
+- “Breakthrough,” clinical rehabilitation outcomes, quantitative humanitarian impact, fundraising figures, volunteer hours, and additional honors are not promoted without further review.
+- ABC News, Good Day PA and Drop the STEM Podcast are mentioned but have no supplied direct links; do not invent media URLs or event dates.
+- No publications, posters, DOIs or presentations are identified in the résumé.
+- Raw Word document is not uploaded as a public asset. Public download awaits approval of a reviewed version or corrected résumé.

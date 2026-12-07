@@ -56,8 +56,8 @@ export const ventures: Project[] = [
     slug: 'ananta', category: 'Service · Humanitarian initiatives', title: 'ANANTA',
     subtitle: 'Service that extends beyond borders.',
     description: 'Nonprofit leadership and international humanitarian work supporting communities in need.',
-    visual: 'ananta', context: 'Nonprofit leadership',
-    paragraphs: ['My work with ANANTA has connected organizational leadership with international humanitarian initiatives. It has broadened my understanding of the practical work behind service: coordination, stewardship and sustained attention to community needs.', 'That experience continues to inform how I think about health equity and the responsibilities that come with building institutions and technologies.'],
+    visual: 'ananta', context: 'Co-founder · Director of Operations & Finance',
+    paragraphs: ['As a co-founder and Director of Operations & Finance at ANANTA, my work connected organizational leadership with international humanitarian initiatives. It has broadened my understanding of the practical work behind service: coordination, stewardship and sustained attention to community needs.', 'That experience continues to inform how I think about health equity and the responsibilities that come with building institutions and technologies.'],
     areas: ['Humanitarian service', 'Nonprofit leadership', 'International community initiatives'],
   },
 ];
@@ -93,9 +93,11 @@ export const leadership = [
 export const timeline = [
   { period: '2026', title: 'Translational Science Fellowship', organization: 'Penn State College of Medicine', description: 'Summer fellowship connecting biomedical research and translational science.' },
   { period: 'MD · 2029 anticipated', title: 'Medical education', organization: 'Penn State College of Medicine', description: 'Current medical student with interests in research, musculoskeletal health and emerging technologies.' },
-  { period: 'Present', title: 'Founder & CEO', organization: 'SafeStride', description: 'Sports technology at the intersection of athlete history, artificial intelligence and sports medicine.' },
+  { period: 'Since 2024', title: 'Founder & CEO', organization: 'SafeStride', description: 'Sports technology at the intersection of athlete history, artificial intelligence and sports medicine.' },
   { period: '2024', title: 'Inaugural Presidential Intern', organization: 'Penn State', description: 'Collaboration across university and College of Medicine leadership.' },
   { period: 'Undergraduate', title: 'Biochemistry & Molecular Biology', organization: 'Penn State · Schreyer Honors College', description: 'An undergraduate foundation in molecular science, research and university leadership.' },
+  { period: 'Research began Nov 2021', title: 'Research Assistant', organization: 'Penn State · Brown & Ravnic laboratories', description: 'Biomedical engineering and plastic surgery research involving tissue scaffolds, electrospinning and regenerative medicine.' },
+  { period: 'Initiative began Dec 2020', title: 'Co-founder · Operations & Finance', organization: 'ANANTA', description: 'Nonprofit leadership supporting international humanitarian initiatives and hygiene education for children in rural India.' },
   { period: '2021', title: 'Second Award · Biomedical Engineering', organization: 'Regeneron ISEF', description: 'Recognized for a novel shoe incorporating magnetic levitation and computer vision-based pose estimation.' },
 ];
 
