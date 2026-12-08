@@ -44,3 +44,8 @@ use the editor.
 - Use `bun run build:static` for independent exports; its build-only asset step materializes CDN pointer bytes at their URL paths so photos and CVs work without a proxy.
 - Keep homepage publication citations concise while Research retains full author lists; reusable thesis features link the verified university repository.
 - Centralize linked journey milestones and optional photographs in `src/content/site.ts`; contextual research images must carry attribution and never imply personal authorship.
+- Keep Version 3 brand copy, principles, speaking topics and bios in `src/content/brand.ts`; pages import them so the brand hierarchy stays consistent.
+- Perspectives entries live in `src/content/articles.ts`; only `status: 'published'` entries are routable, linked in navigation or added to `vite.config.ts` and the sitemap, so drafts never leak.
+- `/media` renders the shared Speaking page with a `/speaking` canonical, keeping the old URL working on static hosting without redirects.
+- Interactive elements (journey, builder process, lightbox) use native details, tabs and dialog with a readable static state, so content never depends on animation.
+

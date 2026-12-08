@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dev Lochan — Medicine, Science & Technology" },
+      { title: "Dev Lochan | Medicine Needs Builders" },
       { name: "description", content: "The personal website of Dev Lochan, medical student, biomedical researcher and technology founder." },
       { name: "author", content: "Dev Lochan" },
-      { property: "og:title", content: "Dev Lochan — Medicine, Science & Technology" },
+      { property: "og:title", content: "Dev Lochan | Medicine Needs Builders" },
       { property: "og:description", content: "The personal website of Dev Lochan, medical student, biomedical researcher and technology founder." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

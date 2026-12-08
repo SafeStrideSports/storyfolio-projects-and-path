@@ -5,26 +5,31 @@ export const profile = {
   url: 'https://devlochan.com',
   linkedin: 'https://www.linkedin.com/in/devlochan/',
   safestride: 'https://safestridesports.com/',
-  identity: 'Medical student. Researcher. Founder.',
-  headline: 'Building at the intersection of medicine and technology.',
-  introduction: "I'm a medical student, biomedical researcher and entrepreneur interested in how science and emerging technologies can improve the way we understand human health.",
+  identity: 'Medical student · Inventor · Founder',
+  headline: 'Medicine needs builders.',
+  introduction: 'Dev Lochan is a medical student, inventor, biomedical researcher and founder exploring how engineering thinking can become a more accessible part of medicine and healthcare innovation.',
   // Set to a confirmed public address (for example on devlochan.com) to show it on the Contact page.
   email: null as string | null,
 };
 
+// Perspectives is added by the header only once an approved article is published (src/content/articles.ts).
 export const navigation = [
   { label: 'About', to: '/about' },
+  { label: 'Philosophy', to: '/philosophy' },
+  { label: 'Work', to: '/work' },
+  { label: 'Speaking', to: '/speaking' },
+  { label: 'CV', to: '/cv' },
+] as const;
+export const workLinks = [
   { label: 'Research', to: '/research' },
   { label: 'Ventures', to: '/ventures' },
   { label: 'Leadership', to: '/leadership' },
-  { label: 'Media', to: '/media' },
-  { label: 'CV', to: '/cv' },
 ] as const;
 
 export const currentRoles = [
   { title: 'Medical Student', org: 'Penn State College of Medicine', note: 'MD anticipated 2029' },
+  { title: 'Inventor & Biomedical Researcher', org: 'Internationally recognized scientific invention and translational research', note: 'Regeneron ISEF · Penn State laboratories' },
   { title: 'Founder & CEO', org: 'SafeStride', note: 'Sports technology, since 2024', href: profile.safestride },
-  { title: 'Biomedical Researcher', org: 'Translational science and medical technology', note: 'Summer 2026 fellowship' },
 ];
 
 export const recognition = [
@@ -198,13 +203,14 @@ export const otherLeadership = [
   'Community volunteering',
 ];
 
-export type JourneyMilestone = { period: string; title: string; items: string[]; to: '/research' | '/leadership' | '/cv'; hash?: string; photo?: PhotoKey };
+export type JourneyMilestone = { period: string; title: string; summary: string; items: string[]; reflection?: string; to: '/research' | '/leadership' | '/cv'; /** Research project slug; links to /research/$slug when set. */ slug?: string; hash?: string; linkLabel: string; photo?: PhotoKey };
+// Periods overlap on purpose: early invention work continued into the 2021 recognition and university years.
 export const journey: JourneyMilestone[] = [
-  { to: '/research', photo: 'ankle', period: '2016–2021', title: 'Engineering, invention and discovery', items: ['FIRST Tech Challenge robotics and team leadership', 'Magnetic levitation footwear research', 'Computer vision and biomechanics', 'Founding IndiYouth and co-founding ANANTA'] },
-  { to: '/research', hash: 'publications', period: '2021', title: 'International recognition', items: ['Three-time ISEF finalist', 'Second Award in Biomedical Engineering, Regeneron ISEF'] },
-  { to: '/research', photo: 'outdoor', period: '2021–2025', title: 'Undergraduate research and leadership', items: ['Biochemistry and Molecular Biology, Schreyer Honors College', 'Research assistant, Brown and Ravnic laboratories, November 2021–2025', 'Lion Ambassadors and university leadership', 'Honors thesis on physician burnout and the ethics of care'] },
-  { to: '/leadership', photo: 'seal', period: '2024', title: 'Entrepreneurship and institutional leadership', items: ['Founded SafeStride', 'Inaugural Penn State Presidential Intern', 'Co-author, Minerva Surgery review'] },
-  { to: '/cv', photo: 'medical', period: '2025–present', title: 'Medicine and translational work', items: ['Penn State College of Medicine, MD anticipated 2029', 'Summer 2026 translational science fellowship', 'Continuing to build SafeStride'] },
+  { to: '/research', slug: 'early-inventions', linkLabel: 'The invention case study', photo: 'ankle', period: '2016–2021', title: 'Engineering, invention and discovery', summary: 'Robotics, a multi-year footwear invention and the first community organizations.', items: ['FIRST Tech Challenge robotics and team leadership', 'Magnetic levitation footwear research', 'Computer vision and biomechanics', 'Founding IndiYouth and co-founding ANANTA'], reflection: 'Where the habit of turning a question into something testable began.' },
+  { to: '/research', hash: 'publications', linkLabel: 'Research and abstracts', period: '2021', title: 'International scientific recognition', summary: 'The Year 3 footwear project at the Regeneron International Science and Engineering Fair.', items: ['Three-time ISEF finalist', 'Second Award in Biomedical Engineering, Regeneron ISEF'] },
+  { to: '/research', slug: 'regenerative-medicine', linkLabel: 'Laboratory research', photo: 'outdoor', period: '2021–2025', title: 'Undergraduate education, biomedical research and leadership', summary: 'Biochemistry at Penn State, tissue engineering research and university leadership.', items: ['Biochemistry and Molecular Biology, Schreyer Honors College', 'Research assistant, Brown and Ravnic laboratories, November 2021–2025', 'Lion Ambassadors and university leadership', 'Honors thesis on physician burnout and the ethics of care'] },
+  { to: '/leadership', linkLabel: 'Leadership', photo: 'seal', period: '2024', title: 'Entrepreneurship and institutional leadership', summary: 'Founding SafeStride and serving as Penn State’s inaugural Presidential Intern, during the final undergraduate years.', items: ['Founded SafeStride', 'Inaugural Penn State Presidential Intern', 'Co-author, Minerva Surgery review'] },
+  { to: '/cv', linkLabel: 'Full CV', photo: 'medical', period: '2025–present', title: 'Medical education and translational innovation', summary: 'Penn State College of Medicine and a translational science fellowship.', items: ['Penn State College of Medicine, MD anticipated 2029', 'Summer 2026 translational science fellowship', 'Continuing to build SafeStride'] },
 ];
 
 export type CvEntry = { title: string; org: string; period?: string; detail?: string };
@@ -242,20 +248,18 @@ export const cv: { heading: string; entries: CvEntry[] }[] = [
   ] },
 ];
 
-export type Article = { slug: string; title: string; description: string; date: string; readingMinutes: number; topic: string; author: string };
-// Writing stays hidden from navigation, sitemap and prerendering until an approved article is added here.
-export const articles: Article[] = [];
-export const writingEnabled = articles.length > 0;
-
-export function pageHead(title: string, description: string, path: string) {
-  const fullTitle = title === 'Home' ? 'Dev Lochan · Medicine, Research & Technology' : `${title} · Dev Lochan`;
+export const shareImage = `${profile.url}/og-image.png`;
+export function pageHead(title: string, description: string, path: string, type: 'website' | 'article' = 'website') {
+  const fullTitle = title === 'Home' ? 'Dev Lochan | Medicine Needs Builders' : `${title} | Dev Lochan`;
   return {
     meta: [
       { title: fullTitle },
       { name: 'description', content: description },
       { property: 'og:title', content: fullTitle },
       { property: 'og:description', content: description },
-      { property: 'og:type', content: 'website' },
+      { property: 'og:type', content: type },
+      { property: 'og:image', content: shareImage },
+      { name: 'twitter:image', content: shareImage },
       { property: 'og:url', content: `${profile.url}${path}` },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],

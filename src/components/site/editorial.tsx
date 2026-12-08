@@ -4,6 +4,7 @@ import type { Project, Publication, Leadership } from '@/content/site';
 import { podcast, publications } from '@/content/site';
 import { Arrow, ExternalLink } from './layout';
 import { photos, tissueCredit, type PhotoKey } from '@/content/photos';
+import { LightboxImage } from './brand';
 
 export function PageIntro({ eyebrow, title, description, tone = 'light' }: { eyebrow: string; title: ReactNode; description?: string; tone?: 'light' | 'dark' }) {
   return <div className={`page-intro tone-${tone}`}><div className="wrap"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{description && <p className="intro-description">{description}</p>}</div></div>;
@@ -35,7 +36,7 @@ export function ProjectDetail({ project }: { project: Project }) {
     <div className="wrap detail-body">
       <aside><dl><dt>Role and context</dt><dd>{project.context}</dd><dt>Period</dt><dd>{project.period}</dd><dt>Focus</dt><dd><ul>{project.areas.map(a => <li key={a}>{a}</li>)}</ul></dd></dl>{project.links && <div className="detail-links">{project.links.map(l => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)}</div>}</aside>
       <div className="detail-sections">
-        {project.photo && <Photo name={project.photo} caption={project.photoCaption} className={`detail-photo detail-photo-${project.photo}`} priority />}{project.photo === 'tissue' && <ExternalLink href={tissueCredit.url}>Image source & rights</ExternalLink>}
+        {project.photo === 'ankle' ? <div className="detail-photo detail-photo-ankle"><LightboxImage name="ankle" caption={project.photoCaption} /></div> : project.photo && <Photo name={project.photo} caption={project.photoCaption} className={`detail-photo detail-photo-${project.photo}`} priority />}{project.photo === 'tissue' && <ExternalLink href={tissueCredit.url}>Image source & rights</ExternalLink>}
         {project.sections.map(s => <section key={s.heading} className="reveal"><h2>{s.heading}</h2>{s.body.map(b => <p key={b}>{b}</p>)}</section>)}
       </div>
     </div>

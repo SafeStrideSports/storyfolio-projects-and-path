@@ -1,6 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { navigation, profile, writingEnabled } from '@/content/site';
+import { navigation, profile, workLinks } from '@/content/site';
+import { perspectivesEnabled } from '@/content/articles';
 
 export function Arrow({ external = false }: { external?: boolean }) {
   return <span aria-hidden="true" className="link-arrow">{external ? '↗' : '→'}</span>;
@@ -10,7 +11,7 @@ export function ExternalLink({ href, children, className = 'text-link' }: { href
   return <a className={className} href={href} target="_blank" rel="noreferrer">{children} <Arrow external /><span className="sr-only"> (opens in a new tab)</span></a>;
 }
 
-const navItems = writingEnabled ? [...navigation.slice(0, 5), { label: 'Writing', to: '/writing' } as const, navigation[5]] : navigation;
+const navItems = perspectivesEnabled ? [...navigation.slice(0, 3), { label: 'Perspectives', to: '/perspectives' } as const, ...navigation.slice(3)] : [...navigation];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -36,8 +37,8 @@ export function SiteFooter() {
   return <footer className="site-footer">
     <div className="wrap">
       <div className="footer-top">
-        <div><Link to="/" className="footer-name">Dev Lochan</Link><p>Medical student, biomedical researcher and founder of SafeStride.</p></div>
-        <nav aria-label="Footer navigation" className="footer-nav">{navItems.map(item => <Link key={item.to} to={item.to}>{item.label}</Link>)}<Link to="/contact">Contact</Link></nav>
+        <div><Link to="/" className="footer-name">Dev Lochan</Link><p className="footer-signature">Medicine needs builders.</p><p>Medical student, inventor and founder of SafeStride, bringing engineering thinking into medicine.</p></div>
+        <nav aria-label="Footer navigation" className="footer-nav">{navItems.map(item => <Link key={item.to} to={item.to}>{item.label}</Link>)}{workLinks.map(item => <Link key={item.to} to={item.to}>{item.label}</Link>)}<Link to="/media">Media archive</Link><Link to="/contact">Contact</Link></nav>
         <div className="footer-external"><ExternalLink href={profile.linkedin} className="footer-ext">LinkedIn</ExternalLink><ExternalLink href={profile.safestride} className="footer-ext">SafeStride</ExternalLink></div>
       </div>
       <div className="footer-bottom"><span>© 2026 Dev Lochan</span><span>Medical student · Penn State College of Medicine</span><a href="#top">Back to top ↑</a></div>

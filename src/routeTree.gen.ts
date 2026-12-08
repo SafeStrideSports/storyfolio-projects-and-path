@@ -15,7 +15,11 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CvRouteImport } from './routes/cv'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as MediaRouteImport } from './routes/media'
-import { Route as WritingRouteImport } from './routes/writing'
+import { Route as PhilosophyRouteImport } from './routes/philosophy'
+import { Route as SpeakingRouteImport } from './routes/speaking'
+import { Route as WorkRouteImport } from './routes/work'
+import { Route as PerspectivesIndexRouteImport } from './routes/perspectives/index'
+import { Route as PerspectivesSlugRouteImport } from './routes/perspectives/$slug'
 import { Route as ResearchIndexRouteImport } from './routes/research/index'
 import { Route as ResearchSlugRouteImport } from './routes/research/$slug'
 import { Route as VenturesIndexRouteImport } from './routes/ventures/index'
@@ -51,9 +55,29 @@ const MediaRoute = MediaRouteImport.update({
   path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WritingRoute = WritingRouteImport.update({
-  id: '/writing',
-  path: '/writing',
+const PhilosophyRoute = PhilosophyRouteImport.update({
+  id: '/philosophy',
+  path: '/philosophy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpeakingRoute = SpeakingRouteImport.update({
+  id: '/speaking',
+  path: '/speaking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerspectivesIndexRoute = PerspectivesIndexRouteImport.update({
+  id: '/perspectives/',
+  path: '/perspectives/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerspectivesSlugRoute = PerspectivesSlugRouteImport.update({
+  id: '/perspectives/$slug',
+  path: '/perspectives/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResearchIndexRoute = ResearchIndexRouteImport.update({
@@ -84,9 +108,13 @@ export interface FileRoutesByFullPath {
   '/cv': typeof CvRoute
   '/leadership': typeof LeadershipRoute
   '/media': typeof MediaRoute
-  '/writing': typeof WritingRoute
+  '/philosophy': typeof PhilosophyRoute
+  '/speaking': typeof SpeakingRoute
+  '/work': typeof WorkRoute
+  '/perspectives/$slug': typeof PerspectivesSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/ventures/$slug': typeof VenturesSlugRoute
+  '/perspectives/': typeof PerspectivesIndexRoute
   '/research/': typeof ResearchIndexRoute
   '/ventures/': typeof VenturesIndexRoute
 }
@@ -97,9 +125,13 @@ export interface FileRoutesByTo {
   '/cv': typeof CvRoute
   '/leadership': typeof LeadershipRoute
   '/media': typeof MediaRoute
-  '/writing': typeof WritingRoute
+  '/philosophy': typeof PhilosophyRoute
+  '/speaking': typeof SpeakingRoute
+  '/work': typeof WorkRoute
+  '/perspectives/$slug': typeof PerspectivesSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/ventures/$slug': typeof VenturesSlugRoute
+  '/perspectives': typeof PerspectivesIndexRoute
   '/research': typeof ResearchIndexRoute
   '/ventures': typeof VenturesIndexRoute
 }
@@ -111,9 +143,13 @@ export interface FileRoutesById {
   '/cv': typeof CvRoute
   '/leadership': typeof LeadershipRoute
   '/media': typeof MediaRoute
-  '/writing': typeof WritingRoute
+  '/philosophy': typeof PhilosophyRoute
+  '/speaking': typeof SpeakingRoute
+  '/work': typeof WorkRoute
+  '/perspectives/$slug': typeof PerspectivesSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/ventures/$slug': typeof VenturesSlugRoute
+  '/perspectives/': typeof PerspectivesIndexRoute
   '/research/': typeof ResearchIndexRoute
   '/ventures/': typeof VenturesIndexRoute
 }
@@ -126,9 +162,13 @@ export interface FileRouteTypes {
     | '/cv'
     | '/leadership'
     | '/media'
-    | '/writing'
+    | '/philosophy'
+    | '/speaking'
+    | '/work'
+    | '/perspectives/$slug'
     | '/research/$slug'
     | '/ventures/$slug'
+    | '/perspectives/'
     | '/research/'
     | '/ventures/'
   fileRoutesByTo: FileRoutesByTo
@@ -139,9 +179,13 @@ export interface FileRouteTypes {
     | '/cv'
     | '/leadership'
     | '/media'
-    | '/writing'
+    | '/philosophy'
+    | '/speaking'
+    | '/work'
+    | '/perspectives/$slug'
     | '/research/$slug'
     | '/ventures/$slug'
+    | '/perspectives'
     | '/research'
     | '/ventures'
   id:
@@ -152,9 +196,13 @@ export interface FileRouteTypes {
     | '/cv'
     | '/leadership'
     | '/media'
-    | '/writing'
+    | '/philosophy'
+    | '/speaking'
+    | '/work'
+    | '/perspectives/$slug'
     | '/research/$slug'
     | '/ventures/$slug'
+    | '/perspectives/'
     | '/research/'
     | '/ventures/'
   fileRoutesById: FileRoutesById
@@ -166,9 +214,13 @@ export interface RootRouteChildren {
   CvRoute: typeof CvRoute
   LeadershipRoute: typeof LeadershipRoute
   MediaRoute: typeof MediaRoute
-  WritingRoute: typeof WritingRoute
+  PhilosophyRoute: typeof PhilosophyRoute
+  SpeakingRoute: typeof SpeakingRoute
+  WorkRoute: typeof WorkRoute
+  PerspectivesSlugRoute: typeof PerspectivesSlugRoute
   ResearchSlugRoute: typeof ResearchSlugRoute
   VenturesSlugRoute: typeof VenturesSlugRoute
+  PerspectivesIndexRoute: typeof PerspectivesIndexRoute
   ResearchIndexRoute: typeof ResearchIndexRoute
   VenturesIndexRoute: typeof VenturesIndexRoute
 }
@@ -217,11 +269,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/writing': {
-      id: '/writing'
-      path: '/writing'
-      fullPath: '/writing'
-      preLoaderRoute: typeof WritingRouteImport
+    '/philosophy': {
+      id: '/philosophy'
+      path: '/philosophy'
+      fullPath: '/philosophy'
+      preLoaderRoute: typeof PhilosophyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/speaking': {
+      id: '/speaking'
+      path: '/speaking'
+      fullPath: '/speaking'
+      preLoaderRoute: typeof SpeakingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perspectives/': {
+      id: '/perspectives/'
+      path: '/perspectives'
+      fullPath: '/perspectives/'
+      preLoaderRoute: typeof PerspectivesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perspectives/$slug': {
+      id: '/perspectives/$slug'
+      path: '/perspectives/$slug'
+      fullPath: '/perspectives/$slug'
+      preLoaderRoute: typeof PerspectivesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/research/': {
@@ -262,9 +342,13 @@ const rootRouteChildren: RootRouteChildren = {
   CvRoute: CvRoute,
   LeadershipRoute: LeadershipRoute,
   MediaRoute: MediaRoute,
-  WritingRoute: WritingRoute,
+  PhilosophyRoute: PhilosophyRoute,
+  SpeakingRoute: SpeakingRoute,
+  WorkRoute: WorkRoute,
+  PerspectivesSlugRoute: PerspectivesSlugRoute,
   ResearchSlugRoute: ResearchSlugRoute,
   VenturesSlugRoute: VenturesSlugRoute,
+  PerspectivesIndexRoute: PerspectivesIndexRoute,
   ResearchIndexRoute: ResearchIndexRoute,
   VenturesIndexRoute: VenturesIndexRoute,
 }
