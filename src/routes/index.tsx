@@ -19,7 +19,7 @@ function Home() {
   const milestones = recognition.filter(r => !r.title.startsWith('Co-author'));
   return <>
     <section className="home-hero tone-dark">
-      <div className="hero-lines" aria-hidden="true"><span className="hl-h" /><span className="hl-v" /><span className="hl-h2" /><span className="hl-node" /><span className="hl-coord mono-num">DL · 01</span></div>
+      <div className="hero-lines" aria-hidden="true"><span className="hl-h" /><span className="hl-v" /><span className="hl-h2" /><span className="hl-node" /></div>
       <div className="wrap-wide hero-grid">
         <div className="hero-copy">
           <p className="eyebrow hero-in hero-in-1">{brand.label}</p>
