@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { currentRoles, featuredLeadership, pageHead, profile, publications, recognition, research, ventures } from '@/content/site';
-import { brand, philosophyIntro } from '@/content/brand';
-import { perspectivesEnabled, publishedArticles } from '@/content/articles';
+import { brand, narrative, philosophyIntro } from '@/content/brand';
 import { Photo, PodcastFeature, PublicationItem, ThesisFeature } from '@/components/site/editorial';
 import { JourneyTimeline, PhilosophyDiagram, Principles, TopicList } from '@/components/site/brand';
 import { Arrow, ExternalLink } from '@/components/site/layout';
@@ -18,11 +17,10 @@ function Home() {
   const safestride = ventures[0]!;
   const [regen, invention] = research;
   const milestones = recognition.filter(r => !r.title.startsWith('Co-author'));
-  const essay = publishedArticles.find(a => a.slug === 'medicine-needs-builders');
   return <>
     <section className="home-hero tone-dark">
-      <div className="hero-lines" aria-hidden="true"><span className="hl-h" /><span className="hl-v" /></div>
-      <div className="wrap hero-grid">
+      <div className="hero-lines" aria-hidden="true"><span className="hl-h" /><span className="hl-v" /><span className="hl-h2" /><span className="hl-node" /><span className="hl-coord mono-num">DL · 01</span></div>
+      <div className="wrap-wide hero-grid">
         <div className="hero-copy">
           <p className="eyebrow hero-in hero-in-1">{brand.label}</p>
           <p className="hero-name hero-in hero-in-2">Dev Lochan</p>
@@ -32,7 +30,7 @@ function Home() {
         </div>
         <div className="hero-portrait hero-in-photo"><img src={photos.hero.src} alt={photos.hero.alt} width={photos.hero.width} height={photos.hero.height} fetchPriority="high" /></div>
       </div>
-      <div className="wrap roles" aria-label="Current roles">{currentRoles.map(r => <div key={r.title}><p className="role-title">{r.title}</p>{r.href ? <ExternalLink href={r.href} className="role-org">{r.org}</ExternalLink> : <p className="role-org">{r.org}</p>}<p className="role-note">{r.note}</p></div>)}</div>
+      <div className="wrap-wide roles" aria-label="Current roles">{currentRoles.map(r => <div key={r.title}><p className="role-title">{r.title}</p>{r.href ? <ExternalLink href={r.href} className="role-org">{r.org}</ExternalLink> : <p className="role-org">{r.org}</p>}<p className="role-note">{r.note}</p></div>)}</div>
     </section>
 
     <section id="philosophy" className="home-philosophy grid-paper" aria-labelledby="philo-title"><div className="wrap philo-home-grid">
@@ -46,30 +44,29 @@ function Home() {
       <PhilosophyDiagram />
     </div></section>
 
+    <section className="home-narrative tone-stone" aria-labelledby="narrative-title"><div className="wrap-wide narrative-grid">
+      <div className="narrative-head"><p className="eyebrow">Where the idea comes from</p><h2 id="narrative-title">I learned to build. Then I helped others start.</h2>
+        <p>Long before medical school, much of my time went into robotics, invention and research, and then into making those same opportunities available to other students: new robotics teams, a research mentorship program and an elementary school science fair.</p></div>
+      <ol className="narrative-steps">{narrative.map((n, i) => <li key={n.label} className="reveal"><span className="narr-num" aria-hidden="true">0{i + 1}</span><div><h3>{n.label}</h3><p>{n.body}</p>{'slug' in n.link ? <Link to={n.link.to} params={{ slug: n.link.slug }} className="text-link">{n.linkLabel} <Arrow /></Link> : <Link to={n.link.to} className="text-link">{n.linkLabel} <Arrow /></Link>}</div></li>)}</ol>
+    </div></section>
+
     <section id="work" className="practice-intro wrap" aria-labelledby="practice-title">
       <div className="split-heading"><p className="mono-num">§ Selected work</p><h2 id="practice-title">The philosophy in practice.</h2><Link to="/work" className="text-link">All work <Arrow /></Link></div>
       <p className="section-lede">Different projects have taught me different parts of the same process: how to recognize a problem, investigate it and explore what a meaningful solution might look like.</p>
     </section>
     <section className="flagship tone-forest">
-      <div className="wrap flagship-grid">
+      <div className="wrap-wide flagship-grid">
         <Photo name="safestride" caption="Brand concept visual. Not a record of athlete testing or team partnerships." className="flagship-photo" />
         <div className="flagship-copy reveal"><p className="eyebrow">Entrepreneurship & sports technology · Founder & CEO · Since 2024</p><h2>SafeStride</h2><p className="lead">An exploration of how wearable sensing, intelligent technologies and longitudinal athlete information can address needs in sports medicine.</p><p>The work begins with the needs of athletic trainers, physicians and coaches, draws on biomechanics, software and sports medicine, and keeps returning to the hardest part: making a technology fit practical use.</p><div className="hero-links"><Link to="/ventures/$slug" params={{ slug: 'safestride' }} className="button-light">Read about SafeStride <Arrow /></Link><ExternalLink href={profile.safestride} className="text-link on-dark">safestridesports.com</ExternalLink></div></div>
       </div>
     </section>
-    <section className="wrap featured" aria-label="More selected work">
+    <section className="wrap-wide featured" aria-label="More selected work">
       <div className="featured-grid">
         <article className="feature-photo feature-ankle reveal"><Link to="/research/$slug" params={{ slug: invention!.slug }} className="photo-link"><img src={photos.ankle.src} alt="" width={photos.ankle.width} height={photos.ankle.height} loading="lazy" /></Link><p className="eyebrow">Engineering, biomechanics & computer vision · {invention!.period}</p><h3><Link to="/research/$slug" params={{ slug: invention!.slug }}>Early biomedical inventions <Arrow /></Link></h3><p>Three years of science fair research combining magnetic levitation and computer vision taught me to treat each prototype as a question. Second Award in Biomedical Engineering, Regeneron ISEF 2021.</p></article>
         <article className="feature-text reveal"><Photo name="tissue" caption={tissueCredit.caption} /><ExternalLink href={tissueCredit.url}>Image source & rights</ExternalLink><p className="eyebrow">Regenerative medicine & translational science · {regen!.period}</p><h3><Link to="/research/$slug" params={{ slug: regen!.slug }}>Biomedical research <Arrow /></Link></h3><p>Laboratory work in the Brown and Ravnic laboratories showed me how research tests assumptions and evaluates possible solutions, from scaffold fabrication to a 2024 review in Minerva Surgery.</p><ul className="tag-list">{regen!.areas.slice(0, 4).map(a => <li key={a}>{a}</li>)}</ul></article>
         <article className="feature-photo reveal"><Link to="/leadership" className="photo-link"><img src={photos.seal.src} alt="" width={photos.seal.width} height={photos.seal.height} loading="lazy" /></Link><p className="eyebrow">Institutional leadership · 2024</p><h3><Link to="/leadership">{featuredLeadership.title} <Arrow /></Link></h3><p>Working across Penn State University and College of Medicine leadership on academic and clinical collaboration showed me that meaningful change also happens across institutions.</p></article>
       </div>
     </section>
-
-    <section className="home-ideas tone-stone" aria-labelledby="ideas-title"><div className="wrap ideas-grid">
-      <div><p className="eyebrow">Ideas & perspectives</p><h2 id="ideas-title">The builder mindset.</h2></div>
-      <div>{essay ? <><p className="mono-num">Essay · {essay.published}</p><h3>{essay.title}</h3><p className="lead-serif">{essay.subtitle}</p><Link to="/perspectives/$slug" params={{ slug: essay.slug }} className="text-link">Read the essay <Arrow /></Link></>
-        : <><blockquote className="lead-serif">“I believe more people in healthcare should have opportunities to participate in responsible innovation, regardless of their previous technical or entrepreneurial experience.”</blockquote><p>What a builder means, five convictions and an illustrative process for working through problems.</p><Link to="/philosophy" className="text-link">Explore the philosophy <Arrow /></Link></>}
-        {perspectivesEnabled && !essay && <Link to="/perspectives" className="text-link">All perspectives <Arrow /></Link>}</div>
-    </div></section>
 
     <section className="home-media tone-dark"><div className="wrap">
       <Photo name="speaking" className="wide-photo" />

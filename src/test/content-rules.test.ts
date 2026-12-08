@@ -10,3 +10,26 @@ describe('Confirmed laboratory period', () => {
     expect(publicCv.sections.flatMap(s => s.entries).find(e => e.title.includes('Brown'))?.context).toBe('Penn State | November 2021–2025');
   });
 });
+
+import { publicMetrics, stemMetrics, currentRoles } from '@/content/site';
+import { bios } from '@/content/brand';
+
+describe('Unconfirmed résumé figures stay private', () => {
+  it('publishes no STEM impact figure until it is verified', () => {
+    expect(stemMetrics.every(m => !m.verified)).toBe(true);
+    expect(publicMetrics()).toEqual([]);
+    expect(publicMetrics([{ label: 'x', value: '5', verified: true, note: '' }])).toHaveLength(1);
+  });
+});
+
+describe('Official ISEF wording', () => {
+  it('uses "Second Award in Biomedical Engineering" in bios, never second place', () => {
+    const text = [bios.short, ...bios.extended].join(' ');
+    expect(text).not.toMatch(/second[- ]place/i);
+    expect(text).toContain('Second Award in Biomedical Engineering');
+  });
+  it('uses the precise credibility strip wording', () => {
+    const r = currentRoles.find(x => x.title === 'Inventor & Biomedical Researcher');
+    expect(`${r?.org} · ${r?.note}`).toBe('Three-time ISEF finalist · Biomedical research at Penn State');
+  });
+});

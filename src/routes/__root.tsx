@@ -127,7 +127,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div id="top"><SiteHeader /><main id="main"><Outlet /></main><SiteFooter /></div>
+      <div id="top"><div className="scroll-progress" aria-hidden="true" /><SiteHeader /><main id="main"><Outlet /></main><SiteFooter /></div>
     </QueryClientProvider>
   );
 }

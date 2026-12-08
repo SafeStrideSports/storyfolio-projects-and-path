@@ -45,7 +45,11 @@ use the editor.
 - Keep homepage publication citations concise while Research retains full author lists; reusable thesis features link the verified university repository.
 - Centralize linked journey milestones and optional photographs in `src/content/site.ts`; contextual research images must carry attribution and never imply personal authorship.
 - Keep Version 3 brand copy, principles, speaking topics and bios in `src/content/brand.ts`; pages import them so the brand hierarchy stays consistent.
-- Perspectives entries live in `src/content/articles.ts`; only `status: 'published'` entries are routable, linked in navigation or added to `vite.config.ts` and the sitemap, so drafts never leak.
+- Unapproved essays live in `content-drafts/` outside `src` and are never imported; `src/content/articles.ts` holds only approved published entries, so draft text never reaches the bundle, static files or sitemap.
 - `/media` renders the shared Speaking page with a `/speaking` canonical, keeping the old URL working on static hosting without redirects.
 - Interactive elements (journey, builder process, lightbox) use native details, tabs and dialog with a readable static state, so content never depends on animation.
 
+- Journey chapters in `src/content/site.ts` feed both the homepage timeline and the About documentary; keep one source for dates and roles.
+- Unconfirmed impact figures sit in `stemMetrics` with `verified: false`; pages render only `publicMetrics()`, so résumé numbers never publish unreviewed.
+- Motion uses CSS plus `src/hooks/use-in-view.ts`; server HTML is the finished state and entrances only start after mount, so content never depends on animation. No animation library.
+- Never use CSS masks on key photographs; Safari's PDF export flattens them to black. Blend edges with gradient overlays, and keep print styles that disable animation.

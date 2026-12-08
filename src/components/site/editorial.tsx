@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { useState, type ReactNode } from 'react';
 import type { Project, Publication, Leadership } from '@/content/site';
-import { podcast, publications } from '@/content/site';
+import { podcast, publications, publicMetrics } from '@/content/site';
 import { Arrow, ExternalLink } from './layout';
 import { photos, tissueCredit, type PhotoKey } from '@/content/photos';
 import { LightboxImage } from './brand';
@@ -27,9 +27,10 @@ export function ProjectCard({ project }: { project: Project }) {
 }
 
 export function ProjectDetail({ project }: { project: Project }) {
-  const back = project.tier === 'research' ? { to: '/research' as const, label: 'All research' } : { to: '/ventures' as const, label: 'All ventures' };
-  return <article className="detail-page">
-    <div className={`detail-hero ${project.tier === 'flagship' ? 'tone-dark' : 'tone-light'}`}><div className="wrap">
+  const back = project.tier === 'research' ? { to: '/research' as const, label: 'All research' } : project.tier === 'program' ? { to: '/work' as const, label: 'All work' } : { to: '/ventures' as const, label: 'All ventures' };
+  const metrics = project.tier === 'program' ? publicMetrics() : [];
+  return <article className={`detail-page detail-${project.slug}`}>
+    <div className={`detail-hero ${project.tier === 'flagship' ? 'tone-forest' : project.tier === 'program' ? 'tone-dark' : 'tone-light'}`}><div className="wrap">
       <Link to={back.to} className="back-link">← {back.label}</Link>
       <p className="eyebrow">{project.category} · {project.period}</p><h1>{project.title}</h1><p className="intro-description">{project.subtitle}</p>
     </div></div>
@@ -37,7 +38,8 @@ export function ProjectDetail({ project }: { project: Project }) {
       <aside><dl><dt>Role and context</dt><dd>{project.context}</dd><dt>Period</dt><dd>{project.period}</dd><dt>Focus</dt><dd><ul>{project.areas.map(a => <li key={a}>{a}</li>)}</ul></dd></dl>{project.links && <div className="detail-links">{project.links.map(l => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)}</div>}</aside>
       <div className="detail-sections">
         {project.photo === 'ankle' ? <div className="detail-photo detail-photo-ankle"><LightboxImage name="ankle" caption={project.photoCaption} /></div> : project.photo && <Photo name={project.photo} caption={project.photoCaption} className={`detail-photo detail-photo-${project.photo}`} priority />}{project.photo === 'tissue' && <ExternalLink href={tissueCredit.url}>Image source & rights</ExternalLink>}
-        {project.sections.map(s => <section key={s.heading} className="reveal"><h2>{s.heading}</h2>{s.body.map(b => <p key={b}>{b}</p>)}</section>)}
+        {project.sections.map((s, i) => <section key={s.heading} className="reveal"><p className="mono-num sec-num">§ 0{i + 1}</p><h2>{s.heading}</h2>{s.body.map(b => <p key={b}>{b}</p>)}</section>)}
+        {project.tier === 'program' && (metrics.length > 0 ? <ul className="metric-row">{metrics.map(m => <li key={m.label}><strong>{m.value}</strong><span>{m.label}</span></li>)}</ul> : <p className="label-note metric-note">Participation figures from these programs are being confirmed and will be added once verified.</p>)}
       </div>
     </div>
     <div className="wrap page-end"><Link to={back.to} className="text-link">{back.label} <Arrow /></Link><Link to="/contact" className="text-link">Get in touch <Arrow /></Link></div>

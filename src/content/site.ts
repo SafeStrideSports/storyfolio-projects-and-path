@@ -28,7 +28,7 @@ export const workLinks = [
 
 export const currentRoles = [
   { title: 'Medical Student', org: 'Penn State College of Medicine', note: 'MD anticipated 2029' },
-  { title: 'Inventor & Biomedical Researcher', org: 'Internationally recognized scientific invention and translational research', note: 'Regeneron ISEF · Penn State laboratories' },
+  { title: 'Inventor & Biomedical Researcher', org: 'Three-time ISEF finalist', note: 'Biomedical research at Penn State' },
   { title: 'Founder & CEO', org: 'SafeStride', note: 'Sports technology, since 2024', href: profile.safestride },
 ];
 
@@ -66,7 +66,7 @@ export type Project = {
   sections: Section[];
   areas: string[];
   links?: { label: string; url: string }[];
-  tier: 'flagship' | 'initiative' | 'research';
+  tier: 'flagship' | 'initiative' | 'research' | 'program';
 };
 
 export const ventures: Project[] = [
@@ -85,7 +85,7 @@ export const ventures: Project[] = [
     links: [{ label: 'Visit safestridesports.com', url: profile.safestride }],
   },
   {
-    slug: 'indiyouth', tier: 'initiative', category: 'Youth leadership', title: 'IndiYouth', period: 'Founder · later Senior Advisor', context: 'Founder · Executive Director · Senior Advisor',
+    slug: 'indiyouth', tier: 'initiative', category: 'Youth leadership', title: 'IndiYouth', period: 'Began in high school', context: 'Founder & Executive Director, later Senior Advisor',
     subtitle: 'A youth-led organization, and my first experience of building one.',
     description: 'Youth-led community involvement, mentorship and service, started while I was in high school.',
     sections: [
@@ -144,6 +144,31 @@ export const research: Project[] = [
   },
 ];
 
+// STEM education and mentorship: documented roles described qualitatively. Figures below come from
+// historical résumés and stay hidden until Dev confirms them (set verified: true and a value).
+export type ImpactMetric = { label: string; value: string | null; verified: boolean; note: string };
+export const stemMetrics: ImpactMetric[] = [
+  { label: 'Robotics teams helped establish, in the US and abroad', value: '22', verified: false, note: 'Reported on an earlier résumé.' },
+  { label: 'Students in the research mentorship network', value: '130', verified: false, note: 'Reported on an earlier résumé.' },
+  { label: 'Elementary science fair participants', value: null, verified: false, note: 'Résumés report 45 and 120 in different years.' },
+  { label: 'IndiYouth community members', value: '200', verified: false, note: 'Approximate figure from historical records.' },
+];
+export const publicMetrics = (list: ImpactMetric[] = stemMetrics) => list.filter(m => m.verified && m.value);
+
+export const stemProgram: Project = {
+  slug: 'stem-education', tier: 'program', category: 'STEM education & mentorship', title: 'Helping others build', period: 'Began in high school', context: 'Robotics team leader, mentor, organizer and speaker',
+  subtitle: 'Years spent opening robotics, research and science fairs to other students.',
+  description: 'Robotics team development, a research mentorship program, an elementary school science fair and STEM outreach, created so more students could try building and research for themselves.',
+  sections: [
+    { heading: 'The context', body: ['While I was doing my own science fair research, I kept meeting students who were curious about engineering or research but had no obvious way to begin. Many of them did not have a team, a mentor or a science fair nearby. A lot of my time in high school went into changing that.'] },
+    { heading: 'Robotics', body: ['In FIRST Tech Challenge I served as team captain and lead engineer. Beyond my own team, I helped new robotics teams get started, both nationally and internationally, sharing what we had learned about organizing, designing and competing.'] },
+    { heading: 'Research mentorship', body: ['I started a Research Mentorship and Collaboration Program that connected students beginning their own projects with peers and mentors who had been through the process: forming a question, designing an experiment and presenting the results.'] },
+    { heading: 'Science fairs and outreach', body: ['I founded a science fair at a local elementary school so that younger students could present a project of their own. I also mentored and judged at science fairs, spoke to students as a guest of Society for Science, and advocated for youth STEM opportunities in my community. IndiYouth, the youth-led organization I founded, grew out of the same interest in giving young people a way to lead.'] },
+    { heading: 'Why it matters to my work now', body: ['These programs were not medical innovation programs. They were about access: helping more young people take part in building and research. That experience is where my current interest comes from, in making responsible innovation something more people in healthcare can take part in.'] },
+  ],
+  areas: ['FIRST Tech Challenge robotics', 'Robotics team development', 'Research mentorship', 'Science fair organization', 'STEM outreach and advocacy'],
+};
+
 export type PublicationType = 'Journal article' | 'Honors thesis' | 'Science fair research';
 export type Publication = {
   title: string; authors?: string[]; year?: string; venue: string; type: PublicationType;
@@ -175,6 +200,8 @@ export const media: MediaItem[] = [
   { category: 'Institutional announcements', title: 'Selected as an inaugural Presidential Intern', organization: 'Penn State', date: '2024', description: 'My announcement of the first Presidential Internship connecting Penn State University and College of Medicine leadership.', url: 'https://www.linkedin.com/posts/devlochan_im-thrilled-and-honored-to-announce-that-activity-7197256766869389313-Y9AA', linkLabel: 'Read on LinkedIn' },
   { category: 'STEM outreach', title: 'Guest speaking and science fair mentorship', organization: 'Society for Science and community outreach', description: 'Speaking to students, mentoring young researchers and judging science fairs.' },
 ];
+// Historical appearances (for example Good Day PA) are listed on older résumés. Add them to `media`
+// only once the title, outlet, date and link are verified.
 
 export type Leadership = { title: string; organization: string; period: string; points: string[]; photo?: PhotoKey; photoCaption?: string };
 
@@ -203,48 +230,57 @@ export const otherLeadership = [
   'Community volunteering',
 ];
 
-export type JourneyMilestone = { period: string; title: string; summary: string; items: string[]; reflection?: string; to: '/research' | '/leadership' | '/cv'; /** Research project slug; links to /research/$slug when set. */ slug?: string; hash?: string; linkLabel: string; photo?: PhotoKey };
-// Periods overlap on purpose: early invention work continued into the 2021 recognition and university years.
+export type JourneyLink = { to: '/research/$slug' | '/ventures/$slug'; slug: string } | { to: '/research' | '/leadership' | '/cv' | '/work/stem-education'; hash?: string };
+export type JourneyMilestone = { chapter: string; period: string; title: string; summary: string; items: string[]; reflection?: string; link: JourneyLink; linkLabel: string; photo?: PhotoKey; photoCaption?: string };
+// Chapters overlap on purpose: mentoring ran alongside early research, and SafeStride continues into medical school.
 export const journey: JourneyMilestone[] = [
-  { to: '/research', slug: 'early-inventions', linkLabel: 'The invention case study', photo: 'ankle', period: '2016–2021', title: 'Engineering, invention and discovery', summary: 'Robotics, a multi-year footwear invention and the first community organizations.', items: ['FIRST Tech Challenge robotics and team leadership', 'Magnetic levitation footwear research', 'Computer vision and biomechanics', 'Founding IndiYouth and co-founding ANANTA'], reflection: 'Where the habit of turning a question into something testable began.' },
-  { to: '/research', hash: 'publications', linkLabel: 'Research and abstracts', period: '2021', title: 'International scientific recognition', summary: 'The Year 3 footwear project at the Regeneron International Science and Engineering Fair.', items: ['Three-time ISEF finalist', 'Second Award in Biomedical Engineering, Regeneron ISEF'] },
-  { to: '/research', slug: 'regenerative-medicine', linkLabel: 'Laboratory research', photo: 'outdoor', period: '2021–2025', title: 'Undergraduate education, biomedical research and leadership', summary: 'Biochemistry at Penn State, tissue engineering research and university leadership.', items: ['Biochemistry and Molecular Biology, Schreyer Honors College', 'Research assistant, Brown and Ravnic laboratories, November 2021–2025', 'Lion Ambassadors and university leadership', 'Honors thesis on physician burnout and the ethics of care'] },
-  { to: '/leadership', linkLabel: 'Leadership', photo: 'seal', period: '2024', title: 'Entrepreneurship and institutional leadership', summary: 'Founding SafeStride and serving as Penn State’s inaugural Presidential Intern, during the final undergraduate years.', items: ['Founded SafeStride', 'Inaugural Penn State Presidential Intern', 'Co-author, Minerva Surgery review'] },
-  { to: '/cv', linkLabel: 'Full CV', photo: 'medical', period: '2025–present', title: 'Medical education and translational innovation', summary: 'Penn State College of Medicine and a translational science fellowship.', items: ['Penn State College of Medicine, MD anticipated 2029', 'Summer 2026 translational science fellowship', 'Continuing to build SafeStride'] },
+  { chapter: 'Learning to build', link: { to: '/research/$slug', slug: 'early-inventions' }, linkLabel: 'The invention case study', photo: 'ankle', period: '2016–2021', title: 'Robotics, invention and a first research question', summary: 'FIRST Tech Challenge robotics and a three-year footwear invention that combined magnetic levitation with computer vision.', items: ['FIRST Tech Challenge captain and lead engineer', 'Magnetic levitation footwear research, 2019–2021', 'Three-time ISEF finalist', 'Second Award in Biomedical Engineering, Regeneron ISEF 2021'], reflection: 'Where the habit of turning a question into something testable began.' },
+  { chapter: 'Helping others build', link: { to: '/work/stem-education' }, linkLabel: 'STEM education & mentorship', period: 'High school onward', title: 'Opening the door for other students', summary: 'Robotics team development, a research mentorship program, an elementary school science fair and youth STEM outreach.', items: ['Helped new robotics teams start, nationally and internationally', 'Research Mentorship and Collaboration Program', 'Founded an elementary school science fair', 'Society for Science guest speaking, mentoring and judging', 'Founded IndiYouth'] },
+  { chapter: 'Learning through science', link: { to: '/research/$slug', slug: 'regenerative-medicine' }, linkLabel: 'Laboratory research', photo: 'tissue', photoCaption: tissueCredit.caption, period: '2021–2025', title: 'Penn State, biochemistry and regenerative medicine', summary: 'Biochemistry and Molecular Biology through the Schreyer Honors College, and four years of tissue engineering research.', items: ['B.S. Biochemistry and Molecular Biology, Schreyer Honors College', 'Research assistant, Brown and Ravnic laboratories, November 2021–2025', 'Co-author, 2024 Minerva Surgery review', 'Honors thesis on physician burnout and the ethics of care'] },
+  { chapter: 'Putting ideas into practice', link: { to: '/leadership' }, linkLabel: 'Leadership', photo: 'seal', period: '2024 onward', title: 'A company and an institution-wide view', summary: 'Founding SafeStride and serving as Penn State’s inaugural Presidential Intern, during the final undergraduate years.', items: ['Founded SafeStride, 2024', 'Inaugural Penn State Presidential Intern, 2024', 'Lion Ambassador and university leadership', 'ANANTA operations and finance, from December 2020'] },
+  { chapter: 'Bringing that mindset into medicine', link: { to: '/cv' }, linkLabel: 'Full CV', photo: 'medical', period: '2025–present', title: 'Medical school and translational science', summary: 'Penn State College of Medicine, a completed translational science fellowship and continued work on SafeStride.', items: ['Penn State College of Medicine, MD anticipated 2029', 'Translational Science Fellowship, summer 2026', 'Continuing to build SafeStride'] },
 ];
 
 export type CvEntry = { title: string; org: string; period?: string; detail?: string };
+// Entries from historical résumés that still need Dev's confirmation (minors, GPA, honor societies, other
+// awards, emergency medicine experience, impact figures) are listed in .lovable/reviews/v3-1-facts.md, not here.
 export const cv: { heading: string; entries: CvEntry[] }[] = [
   { heading: 'Education', entries: [
     { title: 'Doctor of Medicine (anticipated 2029)', org: 'Penn State College of Medicine', detail: 'Current medical student.' },
-    { title: 'B.S., Biochemistry and Molecular Biology', org: 'Penn State · Schreyer Honors College', detail: 'Honors thesis in Premedicine.' },
+    { title: 'B.S., Biochemistry and Molecular Biology', org: 'Penn State · Eberly College of Science · Schreyer Honors College', detail: 'Honors thesis in Premedicine.' },
   ] },
   { heading: 'Current positions', entries: [
-    { title: 'Founder & CEO', org: 'SafeStride', period: 'Since 2024' },
-    { title: 'Translational Science Fellow', org: 'Penn State College of Medicine', period: 'Summer 2026' },
+    { title: 'Medical Student', org: 'Penn State College of Medicine', period: 'Since 2025' },
+    { title: 'Founder & CEO', org: 'SafeStride', period: 'Since 2024', detail: 'Sports technology connecting longitudinal athlete history with source-grounded context for practitioner review. See Entrepreneurship.' },
   ] },
   { heading: 'Research experience', entries: [
+    { title: 'Translational Science Fellow', org: 'Penn State College of Medicine', period: 'Summer 2026', detail: 'Completed fellowship in biomedical research and translational science.' },
     { title: 'Research Assistant', org: 'Penn State · Brown and Ravnic laboratories', period: 'November 2021–2025', detail: 'Tissue engineering and regenerative medicine: PLLA scaffolds, thermally induced phase separation, near-field electrospinning, mesenchymal stem cells, angiogenesis, collagen scaffolds.' },
-    { title: 'Independent science fair research', org: 'Magnetic levitation footwear and computer vision', period: '2019–2021' },
+    { title: 'Independent science fair research', org: 'Magnetic levitation footwear and computer vision', period: '2019–2021', detail: 'Three-time Regeneron ISEF finalist.' },
   ] },
-  { heading: 'Entrepreneurship', entries: [
-    { title: 'Founder & CEO', org: 'SafeStride', period: 'Since 2024' },
-    { title: 'Co-founder · Director of Operations & Finance', org: 'ANANTA', period: 'From December 2020' },
-    { title: 'Founder · Executive Director · Senior Advisor', org: 'IndiYouth' },
+  { heading: 'Entrepreneurship & nonprofit leadership', entries: [
+    { title: 'Co-founder · Director of Operations & Finance', org: 'ANANTA', period: 'From December 2020', detail: 'Operations, financial stewardship and fundraising coordination for international humanitarian initiatives, including hygiene education for children in rural India.' },
+    { title: 'Founder & Executive Director, later Senior Advisor', org: 'IndiYouth', detail: 'Youth-led community leadership and service organization.' },
   ] },
-  { heading: 'Leadership', entries: [
+  { heading: 'STEM education & mentorship', entries: [
+    { title: 'Captain & Lead Engineer', org: 'FIRST Tech Challenge robotics', detail: 'Team leadership and engineering; helped establish new robotics teams nationally and internationally.' },
+    { title: 'Founder', org: 'Research Mentorship and Collaboration Program', detail: 'Connected students beginning research projects with peers and mentors.' },
+    { title: 'Founder', org: 'Elementary school science fair', detail: 'Created a science fair for students at a local elementary school.' },
+    { title: 'Guest speaker, mentor and judge', org: 'Society for Science and community science fairs' },
+  ] },
+  { heading: 'Institutional & university leadership', entries: [
     { title: 'Inaugural Presidential Intern', org: 'Penn State University and College of Medicine', period: '2024' },
     { title: 'Lion Ambassador · New Member Education Chair', org: 'Penn State Student Alumni Corps', period: 'Joined 2023' },
     { title: 'Health Equity Leadership Scholar', org: 'Penn State' },
-    { title: 'Schreyer Honors College orientation leadership', org: 'Penn State' },
+    { title: 'Inaugural Peer Leader, orientation', org: 'Schreyer Honors College' },
+    { title: 'Undergraduate Learning Assistant', org: 'Penn State' },
   ] },
   { heading: 'Selected honors and awards', entries: [
-    { title: 'Second Award, Biomedical Engineering', org: 'Regeneron ISEF', period: '2021' },
-    { title: 'Three-time ISEF finalist', org: 'Society for Science' },
+    { title: 'Second Award, Biomedical Engineering', org: 'Regeneron International Science and Engineering Fair', period: '2021' },
+    { title: 'Three-time ISEF finalist', org: 'Society for Science', period: '2019–2021' },
   ] },
   { heading: 'Community involvement', entries: [
-    { title: 'STEM advocacy, guest speaking and science fair judging', org: 'Society for Science and community outreach' },
-    { title: 'THON, FIRST Tech Challenge, Penn State Infusion, learning assistant', org: 'Penn State and community' },
+    { title: 'THON, Penn State Infusion and community volunteering', org: 'Penn State and community' },
   ] },
 ];
 

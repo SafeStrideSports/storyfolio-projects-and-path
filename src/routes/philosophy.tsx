@@ -17,6 +17,14 @@ const humanCentered = [
   { heading: 'The people doing the work', body: 'Innovation should not become another source of pressure on students and clinicians. Their well-being is part of the system that needs care.' },
 ];
 
+const grounding = [
+  { label: 'Think like an inventor', body: 'Three years of footwear research, where each version answered a question the previous one raised.', link: { to: '/research/$slug', slug: 'early-inventions' } as const, linkLabel: 'Early biomedical inventions' },
+  { label: 'Test assumptions', body: 'Laboratory work on tissue scaffolds, where careful experiments decide which ideas survive.', link: { to: '/research/$slug', slug: 'regenerative-medicine' } as const, linkLabel: 'Research and experimentation' },
+  { label: 'Create for people', body: 'SafeStride starts from how athletic trainers, physicians and coaches already work.', link: { to: '/ventures/$slug', slug: 'safestride' } as const, linkLabel: 'SafeStride' },
+  { label: 'Build across disciplines', body: 'The Presidential Internship showed how decisions are made across a university and a medical school.', link: { to: '/leadership' } as const, linkLabel: 'Institutional collaboration' },
+  { label: 'Make building accessible', body: 'Robotics teams, research mentorship and a science fair, created so more students could take part.', link: { to: '/work/stem-education' } as const, linkLabel: 'STEM education & mentorship' },
+];
+
 function Philosophy() {
   const thesis = publications.find(p => p.type === 'Honors thesis');
   return <>
@@ -24,7 +32,7 @@ function Philosophy() {
       <div><p className="eyebrow">{brand.signature.replace('.', '')}</p><h1>{brand.perspective}</h1></div>
       <div className="philo-intro"><p className="lead-serif">I entered medical school after spending years building things.</p>
         <p>My early experiences with robotics, biomedical invention and scientific research gave me an appreciation for the process of turning a question into something that can be tested. Entrepreneurship later introduced me to a different challenge: understanding whether an idea is actually useful to the people it is intended to serve.</p>
-        <p>Those experiences continue to shape the way I approach medicine. They have made me interested in how more people in healthcare can develop the confidence, skills and relationships to participate in creating solutions.</p></div>
+        <p>I also spent years helping other students begin: starting robotics teams, a research mentorship program and an elementary school science fair. Those experiences continue to shape the way I approach medicine. They have made me interested in how more people in healthcare can develop the confidence, skills and relationships to participate in creating solutions.</p></div>
     </div></section>
 
     <section className="wrap page-section define-builder"><p className="mono-num">§ 01 · Definition</p>
@@ -50,6 +58,11 @@ function Philosophy() {
     </div></section>
 
     <section className="wrap page-section"><div className="split-heading"><p className="mono-num">§ 05 · Process</p><h2>An illustrative builder process</h2></div><BuilderProcess /></section>
+
+    <section className="tone-stone page-section"><div className="wrap">
+      <div className="split-heading"><p className="mono-num">§ 06 · In practice</p><h2>Where these ideas come from</h2></div>
+      <ul className="grounding">{grounding.map(g => <li key={g.label} className="reveal"><p className="mono-num">{g.label}</p><p>{g.body}</p>{'slug' in g.link ? <Link to={g.link.to} params={{ slug: g.link.slug }} className="text-link">{g.linkLabel} <Arrow /></Link> : <Link to={g.link.to} className="text-link">{g.linkLabel} <Arrow /></Link>}</li>)}</ul>
+    </div></section>
 
     <section className="tone-dark page-section philo-close"><div className="wrap">
       <p className="lead-serif">I am still learning what it takes to translate ideas into meaningful healthcare solutions. My goal is to explore these questions through my own research and entrepreneurial work while encouraging more opportunities for interdisciplinary collaboration and responsible innovation in medicine.</p>

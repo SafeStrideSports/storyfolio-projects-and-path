@@ -24,6 +24,7 @@ import { Route as ResearchIndexRouteImport } from './routes/research/index'
 import { Route as ResearchSlugRouteImport } from './routes/research/$slug'
 import { Route as VenturesIndexRouteImport } from './routes/ventures/index'
 import { Route as VenturesSlugRouteImport } from './routes/ventures/$slug'
+import { Route as WorkStemEducationRouteImport } from './routes/work_.stem-education'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +101,11 @@ const VenturesSlugRoute = VenturesSlugRouteImport.update({
   path: '/ventures/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkStemEducationRoute = WorkStemEducationRouteImport.update({
+  id: '/work_/stem-education',
+  path: '/work/stem-education',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/perspectives/$slug': typeof PerspectivesSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/ventures/$slug': typeof VenturesSlugRoute
+  '/work/stem-education': typeof WorkStemEducationRoute
   '/perspectives/': typeof PerspectivesIndexRoute
   '/research/': typeof ResearchIndexRoute
   '/ventures/': typeof VenturesIndexRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/perspectives/$slug': typeof PerspectivesSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/ventures/$slug': typeof VenturesSlugRoute
+  '/work/stem-education': typeof WorkStemEducationRoute
   '/perspectives': typeof PerspectivesIndexRoute
   '/research': typeof ResearchIndexRoute
   '/ventures': typeof VenturesIndexRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/perspectives/$slug': typeof PerspectivesSlugRoute
   '/research/$slug': typeof ResearchSlugRoute
   '/ventures/$slug': typeof VenturesSlugRoute
+  '/work_/stem-education': typeof WorkStemEducationRoute
   '/perspectives/': typeof PerspectivesIndexRoute
   '/research/': typeof ResearchIndexRoute
   '/ventures/': typeof VenturesIndexRoute
@@ -168,6 +177,7 @@ export interface FileRouteTypes {
     | '/perspectives/$slug'
     | '/research/$slug'
     | '/ventures/$slug'
+    | '/work/stem-education'
     | '/perspectives/'
     | '/research/'
     | '/ventures/'
@@ -185,6 +195,7 @@ export interface FileRouteTypes {
     | '/perspectives/$slug'
     | '/research/$slug'
     | '/ventures/$slug'
+    | '/work/stem-education'
     | '/perspectives'
     | '/research'
     | '/ventures'
@@ -202,6 +213,7 @@ export interface FileRouteTypes {
     | '/perspectives/$slug'
     | '/research/$slug'
     | '/ventures/$slug'
+    | '/work_/stem-education'
     | '/perspectives/'
     | '/research/'
     | '/ventures/'
@@ -220,6 +232,7 @@ export interface RootRouteChildren {
   PerspectivesSlugRoute: typeof PerspectivesSlugRoute
   ResearchSlugRoute: typeof ResearchSlugRoute
   VenturesSlugRoute: typeof VenturesSlugRoute
+  WorkStemEducationRoute: typeof WorkStemEducationRoute
   PerspectivesIndexRoute: typeof PerspectivesIndexRoute
   ResearchIndexRoute: typeof ResearchIndexRoute
   VenturesIndexRoute: typeof VenturesIndexRoute
@@ -332,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VenturesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work_/stem-education': {
+      id: '/work_/stem-education'
+      path: '/work/stem-education'
+      fullPath: '/work/stem-education'
+      preLoaderRoute: typeof WorkStemEducationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -348,6 +368,7 @@ const rootRouteChildren: RootRouteChildren = {
   PerspectivesSlugRoute: PerspectivesSlugRoute,
   ResearchSlugRoute: ResearchSlugRoute,
   VenturesSlugRoute: VenturesSlugRoute,
+  WorkStemEducationRoute: WorkStemEducationRoute,
   PerspectivesIndexRoute: PerspectivesIndexRoute,
   ResearchIndexRoute: ResearchIndexRoute,
   VenturesIndexRoute: VenturesIndexRoute,

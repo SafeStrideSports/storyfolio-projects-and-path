@@ -5,7 +5,7 @@ import publicCv from '@/assets/dev-public-cv-reviewed.pdf.asset.json';
 export const Route = createFileRoute('/cv')({ head: () => pageHead('CV', 'The professional record of Dev Lochan: education, research, publications, entrepreneurship, leadership and honors.', '/cv'), component: CV });
 function CV() {
   return <>
-    <PageIntro eyebrow="Curriculum vitae" title="Professional record" description="Medical student at Penn State College of Medicine. Not a licensed physician." />
+    <PageIntro eyebrow="Curriculum vitae" title="Professional record" description="Medical student at Penn State College of Medicine, with a background in biomedical research, invention, entrepreneurship and STEM mentorship." />
     <div className="wrap cv-layout">
       <aside className="cv-aside"><Photo name="medical" className="cv-photo" priority /><div className="cv-download"><p className="eyebrow">Public CV</p><p>One-page PDF · Updated December 2026</p><a href={publicCv.url} download="Dev-Lochan-Public-CV.pdf" className="button-primary">Download PDF <span aria-hidden="true">↓</span></a></div></aside>
       <div className="cv-body">

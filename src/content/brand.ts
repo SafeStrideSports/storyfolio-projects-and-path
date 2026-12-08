@@ -5,7 +5,7 @@ export const brand = {
   territory: 'The builder mindset in medicine',
   tagline: 'Learning medicine. Building its future.',
   label: 'Medical student · Inventor · Founder',
-  heroCopy: 'I began building biomedical technologies years before entering medical school. Today, my work explores how engineering thinking can become a more accessible part of medicine and how more people in healthcare can participate in creating the solutions they need.',
+  heroCopy: 'I began building biomedical technologies years before entering medical school. Today, I explore how engineering thinking can help more people in healthcare participate in creating the solutions they need.',
   mission: 'To make innovation more accessible to people in healthcare by encouraging engineering thinking, interdisciplinary collaboration and responsible problem-solving.',
 };
 
@@ -40,7 +40,7 @@ export const builderProcess = [
 export type SpeakingTopic = { title: string; summary: string; body: string; audiences: string };
 // Proposed discussion topics. None of these is presented as a previously delivered keynote.
 export const speakingTopics: SpeakingTopic[] = [
-  { title: 'Medicine Needs Builders', summary: 'What medicine can learn from the way inventors think.', body: 'How curiosity, engineering thinking and responsible experimentation can complement medical knowledge and clinical expertise.', audiences: 'Healthcare innovation events, universities, student organizations and general professional audiences.' },
+  { title: 'Medicine Needs Builders', summary: 'What medicine can learn from the way inventors think.', body: 'An exploration of how curiosity, engineering thinking, interdisciplinary collaboration and responsible experimentation can complement medical education and healthcare.', audiences: 'Universities, healthcare innovation events, engineering communities, medical educators and professional audiences.' },
   { title: 'Innovation Starts in Training', summary: 'Why innovation skills can begin developing before professional training ends.', body: 'Accessible and appropriately supervised opportunities for medical students to participate in research, design and interdisciplinary collaboration.', audiences: 'Medical educators, medical schools, premedical organizations and student conferences.' },
   { title: 'What Engineers and Doctors Can Learn From Each Other', summary: 'Collaboration between technical and clinical disciplines.', body: 'The different forms of expertise required to develop useful healthcare technologies.', audiences: 'Engineering schools, biomedical technology organizations and interdisciplinary events.' },
   { title: 'The Prototype Is Not the Solution', summary: 'Lessons from research and technology entrepreneurship.', body: 'The distinction between technical feasibility, clinical relevance and real-world usefulness.', audiences: 'Startup communities, technology conferences and founder podcasts.' },
@@ -53,7 +53,22 @@ export const bios = {
   extended: [
     'Dev Lochan is a medical student at Penn State College of Medicine, biomedical researcher, inventor and Founder & CEO of SafeStride.',
     'Having begun developing biomedical technologies years before entering medical school, Dev is interested in bringing engineering thinking and the mindset of an inventor into medicine.',
-    'His experience spans biomechanics, computer vision, regenerative medicine, scientific research, entrepreneurship and institutional leadership. He is a three-time International Science and Engineering Fair finalist and recipient of a second-place international award in biomedical engineering.',
+    'His experience spans biomechanics, computer vision, regenerative medicine, scientific research, entrepreneurship and institutional leadership. He is a three-time International Science and Engineering Fair finalist and received the Second Award in Biomedical Engineering at the 2021 Regeneron International Science and Engineering Fair.',
     'Through his developing research, entrepreneurial work and public communication, Dev explores how responsible innovation and interdisciplinary collaboration can become more accessible throughout medical education and healthcare.',
   ],
 };
+
+// The three-part narrative behind the brand. Pages paraphrase it rather than repeating these lines verbatim.
+export const narrative = [
+  { label: 'Learning to build', body: 'Robotics, a three-year biomedical invention and early scientific research taught me to treat every prototype as a question.', link: { to: '/research/$slug', slug: 'early-inventions' } as const, linkLabel: 'Early inventions' },
+  { label: 'Helping others build', body: 'Robotics team development, a research mentorship program and a new elementary school science fair gave other students a place to start.', link: { to: '/work/stem-education' } as const, linkLabel: 'STEM education & mentorship' },
+  { label: 'Bringing that mindset into medicine', body: 'Regenerative medicine research, SafeStride, institutional leadership and medical school are where those habits now meet patient care.', link: { to: '/work' } as const, linkLabel: 'Selected work' },
+];
+
+// Parts of the philosophy diagram, each with a short explanation shown on selection and in the static list.
+export const diagramParts = [
+  { key: 'eng', label: 'Engineering thinking', body: 'Framing a problem precisely, building something testable and learning from what fails.' },
+  { key: 'med', label: 'Medical knowledge', body: 'The clinical understanding, evidence and judgment that decide whether an idea is safe and relevant.' },
+  { key: 'hum', label: 'Human needs', body: 'What patients, clinicians and students actually experience, which decides which problems are worth solving.' },
+  { key: 'core', label: 'Responsible healthcare innovation', body: 'Where the three meet: useful ideas, developed carefully, for real people.' },
+] as const;
