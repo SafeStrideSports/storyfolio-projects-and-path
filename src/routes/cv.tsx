@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { cv, pageHead, publications } from '@/content/site';
 import { PageIntro, Photo, PublicationItem } from '@/components/site/editorial';
-import publicCv from '@/assets/dev-public-cv.pdf.asset.json';
+import publicCv from '@/assets/dev-public-cv-reviewed.pdf.asset.json';
 export const Route = createFileRoute('/cv')({ head: () => pageHead('CV', 'The professional record of Dev Lochan: education, research, publications, entrepreneurship, leadership and honors.', '/cv'), component: CV });
 function CV() {
   return <>

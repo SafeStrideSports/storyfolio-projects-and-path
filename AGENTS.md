@@ -40,3 +40,7 @@ use the editor.
 - Reference uploaded photography through `src/content/photos.ts` and CDN pointer files; preserve original appearance and keep intrinsic dimensions to prevent layout shifts.
 
 - Keep reviewed CV data in `src/content/public-cv.json` and regenerate its fixed PDF with `scripts/generate-public-cv.py`; upload a fresh asset pointer after approved content changes.
+
+- Use `bun run build:static` for independent exports; its build-only asset step materializes CDN pointer bytes at their URL paths so photos and CVs work without a proxy.
+- Keep homepage publication citations concise while Research retains full author lists; reusable thesis features link the verified university repository.
+- Centralize linked journey milestones and optional photographs in `src/content/site.ts`; contextual research images must carry attribution and never imply personal authorship.

@@ -1,3 +1,4 @@
+import tissueImage from '@/assets/nist-tissue-engineering.webp.asset.json';
 import medicalHeadshot from '@/assets/dev-medical-headshot.webp.asset.json';
 import outdoorPortrait from '@/assets/dev-outdoor-portrait.webp.asset.json';
 import speakingPhoto from '@/assets/dev-speaking.webp.asset.json';
@@ -9,10 +10,11 @@ import ankleAngle from '@/assets/ankle-angle-measurement.webp.asset.json';
 
 export type Photo = { src: string; width: number; height: number; alt: string };
 
-// Uploaded photographs only; keep asset pointers as the source of each URL.
+// Keep asset pointers as the source of URLs. Contextual research imagery is credited, never presented as Dev’s work.
 // Held back on purpose: the video-call screenshot, the uncropped white coat photo with the wrong badge,
 // and the plantar pressure heat map (provenance unconfirmed).
 export const photos = {
+  tissue: { src: tissueImage.url, width: 1800, height: 416, alt: 'NIST tissue engineering image showing three porous scaffold structures with a five-millimeter scale bar' },
   hero: { src: whitecoatDark.url, width: 1600, height: 1285, alt: 'Dev Lochan in a white coat and dark tie against a dark background, smiling' },
   medical: { src: medicalHeadshot.url, width: 1000, height: 1400, alt: 'Dev Lochan wearing his Penn State College of Medicine white coat' },
   outdoor: { src: outdoorPortrait.url, width: 1600, height: 900, alt: 'Dev Lochan in a navy suit outdoors on the Penn State campus' },
@@ -24,3 +26,5 @@ export const photos = {
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
+
+export const tissueCredit = { caption: 'Tissue engineering scaffold structures. Credit: NIST (public-domain U.S. government work). Contextual research imagery, not a photograph of my Penn State laboratory work.', url: 'https://commons.wikimedia.org/wiki/File:Tissue_Engineering_(5884978959).jpg' };

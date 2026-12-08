@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { interests, publications, research, pageHead, type PublicationType } from '@/content/site';
-import { PageIntro, ProjectCard, PublicationItem } from '@/components/site/editorial';
+import { PageIntro, ProjectCard, PublicationItem, ThesisFeature } from '@/components/site/editorial';
 
 const types: PublicationType[] = ['Journal article', 'Honors thesis', 'Science fair research'];
 export const Route = createFileRoute('/research/')({
@@ -16,8 +16,9 @@ function Research() {
   return <>
     <PageIntro eyebrow="Research" title="Research and academic work" description="Laboratory research in regenerative medicine, an invention project that ran across three years of science fairs, and the interests I am pursuing in medical school. Completed work and interests are labelled separately." />
     <section className="wrap page-section"><div className="split-heading"><p className="eyebrow">Projects</p><h2>Research projects</h2></div><div className="project-grid">{research.map(p => <ProjectCard project={p} key={p.slug} />)}</div></section>
+    <section id="thesis" className="wrap thesis-section"><ThesisFeature /></section>
     <section id="publications" className="tone-stone pubs-section"><div className="wrap">
-      <div className="split-heading"><p className="eyebrow">Publications and academic work</p><h2>The record</h2></div>
+      <div className="split-heading"><p className="eyebrow">Publications and academic work</p><h2>Publications & Academic Work</h2></div>
       <div className="filters" role="group" aria-label="Filter by type">
         <Link to="/research" search={{}} hash="publications" resetScroll={false} className={!active ? 'active' : ''} aria-pressed={!active}>All</Link>
         {types.map(t => <Link key={t} to="/research" search={{ type: t }} hash="publications" resetScroll={false} className={active === t ? 'active' : ''} aria-pressed={active === t}>{t}</Link>)}

@@ -40,7 +40,7 @@ export function SiteFooter() {
         <nav aria-label="Footer navigation" className="footer-nav">{navItems.map(item => <Link key={item.to} to={item.to}>{item.label}</Link>)}<Link to="/contact">Contact</Link></nav>
         <div className="footer-external"><ExternalLink href={profile.linkedin} className="footer-ext">LinkedIn</ExternalLink><ExternalLink href={profile.safestride} className="footer-ext">SafeStride</ExternalLink></div>
       </div>
-      <div className="footer-bottom"><span>© 2026 Dev Lochan</span><span>Medical student. Not a licensed physician.</span><a href="#top">Back to top ↑</a></div>
+      <div className="footer-bottom"><span>© 2026 Dev Lochan</span><span>Medical student · Penn State College of Medicine</span><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>;
 }

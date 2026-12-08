@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { useState, type ReactNode } from 'react';
 import type { Project, Publication, Leadership } from '@/content/site';
-import { podcast } from '@/content/site';
+import { podcast, publications } from '@/content/site';
 import { Arrow, ExternalLink } from './layout';
-import { photos, type PhotoKey } from '@/content/photos';
+import { photos, tissueCredit, type PhotoKey } from '@/content/photos';
 
 export function PageIntro({ eyebrow, title, description, tone = 'light' }: { eyebrow: string; title: ReactNode; description?: string; tone?: 'light' | 'dark' }) {
   return <div className={`page-intro tone-${tone}`}><div className="wrap"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{description && <p className="intro-description">{description}</p>}</div></div>;
@@ -35,7 +35,7 @@ export function ProjectDetail({ project }: { project: Project }) {
     <div className="wrap detail-body">
       <aside><dl><dt>Role and context</dt><dd>{project.context}</dd><dt>Period</dt><dd>{project.period}</dd><dt>Focus</dt><dd><ul>{project.areas.map(a => <li key={a}>{a}</li>)}</ul></dd></dl>{project.links && <div className="detail-links">{project.links.map(l => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)}</div>}</aside>
       <div className="detail-sections">
-        {project.photo && <Photo name={project.photo} caption={project.photoCaption} className={`detail-photo detail-photo-${project.photo}`} priority />}
+        {project.photo && <Photo name={project.photo} caption={project.photoCaption} className={`detail-photo detail-photo-${project.photo}`} priority />}{project.photo === 'tissue' && <ExternalLink href={tissueCredit.url}>Image source & rights</ExternalLink>}
         {project.sections.map(s => <section key={s.heading} className="reveal"><h2>{s.heading}</h2>{s.body.map(b => <p key={b}>{b}</p>)}</section>)}
       </div>
     </div>
@@ -47,11 +47,11 @@ export function Authors({ authors }: { authors: string[] }) {
   return <p className="authors">{authors.map((a, i) => <span key={a}>{a === 'Lochan D' ? <strong>{a}</strong> : a}{i < authors.length - 1 ? ', ' : ''}</span>)}</p>;
 }
 
-export function PublicationItem({ pub }: { pub: Publication }) {
+export function PublicationItem({ pub, compact = false }: { pub: Publication; compact?: boolean }) {
   return <article className="publication reveal">
     <div className="pub-meta"><span className="pub-type">{pub.type}</span>{pub.year && <span>{pub.year}</span>}</div>
-    <div><h3>{pub.title}</h3>{pub.authors && pub.authors.length > 1 && <Authors authors={pub.authors} />}<p className="pub-venue">{pub.venue}</p><p className="pub-summary">{pub.summary}</p>
-      <div className="pub-links"><ExternalLink href={pub.url}>{pub.type === 'Journal article' ? 'PubMed' : 'Official source'}</ExternalLink>{pub.doi && <ExternalLink href={`https://doi.org/${pub.doi}`}>DOI {pub.doi}</ExternalLink>}</div></div>
+    <div><h3>{pub.title}</h3>{!compact && pub.authors && <Authors authors={pub.authors} />}<p className="pub-venue">{compact ? `Lochan D, co-author · ${pub.venue} · ${pub.year ?? ""}` : pub.venue}</p><p className="pub-summary">{pub.summary}</p>
+      <div className="pub-links"><ExternalLink href={pub.url}>{pub.type === 'Journal article' ? 'PubMed' : 'Official source'}</ExternalLink>{!compact && pub.doi && <ExternalLink href={`https://doi.org/${pub.doi}`}>DOI {pub.doi}</ExternalLink>}</div></div>
   </article>;
 }
 
@@ -68,4 +68,10 @@ export function PodcastFeature({ compact = false }: { compact?: boolean }) {
     </div>
     <div className="podcast-copy"><p className="eyebrow">{podcast.show} · {podcast.episode}</p><h3>{podcast.title}</h3><p>{podcast.description}</p><div className="pub-links"><ExternalLink href={`https://www.youtube.com/watch?v=${podcast.youtubeId}`}>YouTube</ExternalLink><ExternalLink href={podcast.podcastUrl}>Podcast listing</ExternalLink></div></div>
   </div>;
+}
+
+export function ThesisFeature() {
+  const thesis = publications.find(p => p.type === 'Honors thesis');
+  if (!thesis) return null;
+  return <article className="thesis-feature reveal"><div><p className="eyebrow">Schreyer Honors Thesis · Premedicine</p><p className="thesis-author">Dev Lochan · Penn State</p></div><div><h3>{thesis.title}</h3><p>{thesis.summary}</p><ExternalLink href={thesis.url}>Read the thesis at Penn State</ExternalLink></div></article>;
 }

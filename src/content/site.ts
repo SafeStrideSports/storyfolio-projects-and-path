@@ -1,4 +1,4 @@
-import type { PhotoKey } from './photos';
+import { tissueCredit, type PhotoKey } from './photos';
 
 export const profile = {
   name: 'Dev Lochan',
@@ -103,7 +103,8 @@ export const ventures: Project[] = [
 
 export const research: Project[] = [
   {
-    slug: 'regenerative-medicine', tier: 'research', category: 'Laboratory research', title: 'Regenerative medicine and tissue engineering', period: 'Since November 2021', context: 'Penn State · Brown and Ravnic laboratories',
+    slug: 'regenerative-medicine', tier: 'research', category: 'Laboratory research', title: 'Regenerative medicine and tissue engineering', period: 'November 2021–2025', context: 'Penn State · Brown and Ravnic laboratories',
+    photo: 'tissue', photoCaption: tissueCredit.caption,
     subtitle: 'Biomaterial scaffolds that could help the body rebuild lost tissue.',
     description: 'Research assistant work on PLLA-based tissue scaffolds, electrospinning, stem cell interactions and angiogenesis across Penn State biomedical engineering and plastic surgery research.',
     sections: [
@@ -197,12 +198,13 @@ export const otherLeadership = [
   'Community volunteering',
 ];
 
-export const journey = [
-  { period: '2016–2021', title: 'Engineering, invention and discovery', items: ['FIRST Tech Challenge robotics and team leadership', 'Magnetic levitation footwear research', 'Computer vision and biomechanics', 'Founding IndiYouth and co-founding ANANTA'] },
-  { period: '2021', title: 'International recognition', items: ['Three-time ISEF finalist', 'Second Award in Biomedical Engineering, Regeneron ISEF'] },
-  { period: '2021–2025', title: 'Undergraduate research and leadership', items: ['Biochemistry and Molecular Biology, Schreyer Honors College', 'Research assistant, Brown and Ravnic laboratories, from November 2021', 'Lion Ambassadors and university leadership', 'Honors thesis on physician burnout and the ethics of care'] },
-  { period: '2024', title: 'Entrepreneurship and institutional leadership', items: ['Founded SafeStride', 'Inaugural Penn State Presidential Intern', 'Co-author, Minerva Surgery review'] },
-  { period: '2025–present', title: 'Medicine and translational work', items: ['Penn State College of Medicine, MD anticipated 2029', 'Summer 2026 translational science fellowship', 'Continuing to build SafeStride'] },
+export type JourneyMilestone = { period: string; title: string; items: string[]; to: '/research' | '/leadership' | '/cv'; hash?: string; photo?: PhotoKey };
+export const journey: JourneyMilestone[] = [
+  { to: '/research', photo: 'ankle', period: '2016–2021', title: 'Engineering, invention and discovery', items: ['FIRST Tech Challenge robotics and team leadership', 'Magnetic levitation footwear research', 'Computer vision and biomechanics', 'Founding IndiYouth and co-founding ANANTA'] },
+  { to: '/research', hash: 'publications', period: '2021', title: 'International recognition', items: ['Three-time ISEF finalist', 'Second Award in Biomedical Engineering, Regeneron ISEF'] },
+  { to: '/research', photo: 'outdoor', period: '2021–2025', title: 'Undergraduate research and leadership', items: ['Biochemistry and Molecular Biology, Schreyer Honors College', 'Research assistant, Brown and Ravnic laboratories, November 2021–2025', 'Lion Ambassadors and university leadership', 'Honors thesis on physician burnout and the ethics of care'] },
+  { to: '/leadership', photo: 'seal', period: '2024', title: 'Entrepreneurship and institutional leadership', items: ['Founded SafeStride', 'Inaugural Penn State Presidential Intern', 'Co-author, Minerva Surgery review'] },
+  { to: '/cv', photo: 'medical', period: '2025–present', title: 'Medicine and translational work', items: ['Penn State College of Medicine, MD anticipated 2029', 'Summer 2026 translational science fellowship', 'Continuing to build SafeStride'] },
 ];
 
 export type CvEntry = { title: string; org: string; period?: string; detail?: string };
@@ -216,7 +218,7 @@ export const cv: { heading: string; entries: CvEntry[] }[] = [
     { title: 'Translational Science Fellow', org: 'Penn State College of Medicine', period: 'Summer 2026' },
   ] },
   { heading: 'Research experience', entries: [
-    { title: 'Research Assistant', org: 'Penn State · Brown and Ravnic laboratories', period: 'From November 2021', detail: 'Tissue engineering and regenerative medicine: PLLA scaffolds, thermally induced phase separation, near-field electrospinning, mesenchymal stem cells, angiogenesis, collagen scaffolds.' },
+    { title: 'Research Assistant', org: 'Penn State · Brown and Ravnic laboratories', period: 'November 2021–2025', detail: 'Tissue engineering and regenerative medicine: PLLA scaffolds, thermally induced phase separation, near-field electrospinning, mesenchymal stem cells, angiogenesis, collagen scaffolds.' },
     { title: 'Independent science fair research', org: 'Magnetic levitation footwear and computer vision', period: '2019–2021' },
   ] },
   { heading: 'Entrepreneurship', entries: [
