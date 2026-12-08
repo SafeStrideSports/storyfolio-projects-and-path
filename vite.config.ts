@@ -14,7 +14,7 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    pages: [{"path": "/"}, {"path": "/about"}, {"path": "/research"}, {"path": "/research/regenerative-medicine"}, {"path": "/research/early-inventions"}, {"path": "/ventures"}, {"path": "/ventures/safestride"}, {"path": "/ventures/indiyouth"}, {"path": "/ventures/ananta"}, {"path": "/leadership"}, {"path": "/media"}, {"path": "/writing"}, {"path": "/cv"}, {"path": "/contact"}],
+    pages: [{"path": "/"}, {"path": "/about"}, {"path": "/research"}, {"path": "/research/regenerative-medicine"}, {"path": "/research/early-inventions"}, {"path": "/ventures"}, {"path": "/ventures/safestride"}, {"path": "/ventures/indiyouth"}, {"path": "/ventures/ananta"}, {"path": "/leadership"}, {"path": "/media"}, {"path": "/cv"}, {"path": "/contact"}],
     prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });

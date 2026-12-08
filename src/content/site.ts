@@ -1,21 +1,52 @@
+import type { PhotoKey } from './photos';
+
 export const profile = {
   name: 'Dev Lochan',
   url: 'https://devlochan.com',
   linkedin: 'https://www.linkedin.com/in/devlochan/',
+  safestride: 'https://safestridesports.com/',
+  identity: 'Medical student. Researcher. Founder.',
   headline: 'Building at the intersection of medicine and technology.',
-  introduction: "I'm Dev, a medical student, researcher and founder exploring how emerging technologies can change the way we understand and improve human health.",
+  introduction: "I'm a medical student, biomedical researcher and entrepreneur interested in how science and emerging technologies can improve the way we understand human health.",
+  // Set to a confirmed public address (for example on devlochan.com) to show it on the Contact page.
+  email: null as string | null,
 };
 
 export const navigation = [
   { label: 'About', to: '/about' },
   { label: 'Research', to: '/research' },
   { label: 'Ventures', to: '/ventures' },
-  { label: 'Leadership & Impact', to: '/leadership' },
-  { label: 'Media & Speaking', to: '/media' },
-  { label: 'Writing', to: '/writing' },
+  { label: 'Leadership', to: '/leadership' },
+  { label: 'Media', to: '/media' },
+  { label: 'CV', to: '/cv' },
 ] as const;
 
-export const interests = ['Artificial intelligence in medicine', 'Musculoskeletal & orthopedic research', 'Biomechanics & computer vision', 'Wearable sensing technologies', 'Regenerative medicine & tissue engineering', 'Translational science'];
+export const currentRoles = [
+  { title: 'Medical Student', org: 'Penn State College of Medicine', note: 'MD anticipated 2029' },
+  { title: 'Founder & CEO', org: 'SafeStride', note: 'Sports technology, since 2024', href: profile.safestride },
+  { title: 'Biomedical Researcher', org: 'Translational science and medical technology', note: 'Summer 2026 fellowship' },
+];
+
+export const recognition = [
+  { year: 'ISEF', title: 'Three-time International Science and Engineering Fair finalist', source: 'Regeneron ISEF' },
+  { year: '2021', title: 'Second Award in Biomedical Engineering', source: 'Regeneron ISEF Grand Awards', href: 'https://www.societyforscience.org/press-release/2021-regeneron-isef-grand-awards/' },
+  { year: '2024', title: 'Inaugural Penn State Presidential Intern', source: 'Penn State' },
+  { year: '2024', title: 'Co-author, Ushering in the Era of Regenerative Surgery', source: 'Minerva Surgery', href: 'https://pubmed.ncbi.nlm.nih.gov/38088753/' },
+  { year: '2026', title: 'Translational Science Fellowship', source: 'Penn State College of Medicine' },
+];
+
+export const interests = [
+  { name: 'Regenerative medicine and tissue engineering', status: 'Laboratory experience' },
+  { name: 'Biomechanics', status: 'Early research' },
+  { name: 'Computer vision', status: 'Early research' },
+  { name: 'Translational science', status: 'Current fellowship' },
+  { name: 'Artificial intelligence in medicine', status: 'Interest and venture work' },
+  { name: 'Wearable sensing technologies', status: 'Interest and venture work' },
+  { name: 'Musculoskeletal and orthopedic research', status: 'Area of interest' },
+  { name: 'Medical technology', status: 'Area of interest' },
+];
+
+export type Section = { heading: string; body: string[] };
 
 export type Project = {
   slug: string;
@@ -23,86 +54,199 @@ export type Project = {
   title: string;
   subtitle: string;
   description: string;
-  visual: 'stride' | 'scaffold' | 'presidential' | 'invention' | 'indiyouth' | 'ananta';
   context: string;
-  paragraphs: string[];
+  period: string;
+  photo?: PhotoKey;
+  photoCaption?: string;
+  sections: Section[];
   areas: string[];
-  link?: { label: string; url: string };
+  links?: { label: string; url: string }[];
+  tier: 'flagship' | 'initiative' | 'research';
 };
 
 export const ventures: Project[] = [
   {
-    slug: 'safestride', category: 'Entrepreneurship · Sports technology', title: 'SafeStride',
-    subtitle: 'A more complete picture of the athlete.',
-    description: 'Connecting athlete history, intelligent technology and the people making decisions in sports medicine.',
-    visual: 'stride', context: 'Founder & CEO',
-    paragraphs: [
-      'SafeStride began with a question: how can technology help us understand the full story of an athlete’s health? Training, recovery, injury and rehabilitation rarely exist in isolation. The context between them matters.',
-      'As Founder and CEO, I work at the intersection of sports medicine and technology. SafeStride’s current Athlete Briefing workflow brings longitudinal athlete history into source-grounded context for practitioner review.',
-      'My broader interests in artificial intelligence, wearable sensing and biomechanics inform this work. Predictive applications are a research direction, not a claim of validated clinical performance.'
+    slug: 'safestride', tier: 'flagship', category: 'Sports technology', title: 'SafeStride', period: 'Founded 2024', context: 'Founder & CEO',
+    subtitle: 'Bringing an athlete’s health history into one clear picture for the people who care for them.',
+    description: 'A sports technology company exploring how wearable sensing, intelligent software and longitudinal athlete information can support better informed decisions in sports medicine.',
+    photo: 'safestride', photoCaption: 'SafeStride brand concept visual. It is not a record of athlete testing, team partnerships or clinical deployment.',
+    sections: [
+      { heading: 'The problem', body: ['Information about an athlete’s health is often spread across training logs, injury reports, rehabilitation notes and wearable devices. Each piece is useful, but the context between them is easy to lose, especially when athletes change teams, coaches or care providers.'] },
+      { heading: 'What we are building', body: ['SafeStride is exploring how longitudinal athlete information can be organized and presented so that practitioners can review it in context. The current Athlete Briefing workflow brings an athlete’s history together into source-grounded summaries for practitioner review.', 'The work sits where biomechanics, wearable technology and artificial intelligence meet. Predictive applications remain a research direction, not a claim of validated clinical performance.'] },
+      { heading: 'Real workflows first', body: ['Sports medicine decisions happen in busy training rooms and on the sideline. Any useful tool has to fit the way athletic trainers, physicians and coaches already work, which shapes how we approach product development.'] },
+      { heading: 'My role', body: ['As Founder and CEO, I lead company vision and strategy, product direction and the early work of turning a research-informed idea into a company.'] },
     ],
-    areas: ['Longitudinal athlete history', 'Sports medicine', 'Source-grounded context', 'Artificial intelligence'],
-    link: { label: 'Visit SafeStride', url: 'https://safestridesports.com/' },
+    areas: ['Longitudinal athlete health', 'Wearable sensing', 'Biomechanics', 'Artificial intelligence', 'Sports medicine workflows'],
+    links: [{ label: 'Visit safestridesports.com', url: profile.safestride }],
   },
   {
-    slug: 'indiyouth', category: 'Community · Youth leadership', title: 'IndiYouth',
-    subtitle: 'Creating space for young people to lead.',
-    description: 'Youth-led community work, shaped by the belief that meaningful contribution can begin early.',
-    visual: 'indiyouth', context: 'Founder · Executive Director · Senior Advisor',
-    paragraphs: ['I founded IndiYouth to bring young people into community leadership and service. The work gave me an early opportunity to learn how to turn an idea into an organization, and how to build alongside others.', 'After serving as Executive Director, I moved into a Senior Advisor role. That progression reflects a part of leadership I value: helping others take ownership of the work and carry it forward.'],
+    slug: 'indiyouth', tier: 'initiative', category: 'Youth leadership', title: 'IndiYouth', period: 'Founder · later Senior Advisor', context: 'Founder · Executive Director · Senior Advisor',
+    subtitle: 'A youth-led organization, and my first experience of building one.',
+    description: 'Youth-led community involvement, mentorship and service, started while I was in high school.',
+    sections: [
+      { heading: 'Starting an organization', body: ['I founded IndiYouth to give young people a way to take part in community leadership and service. As Founder and Executive Director, I learned the practical side of turning an idea into an organization: recruiting people, planning programs and keeping the work going.'] },
+      { heading: 'Handing it on', body: ['I later moved into a Senior Advisor role so that other young leaders could take ownership of the work. Supporting that transition taught me as much as starting the organization did.'] },
+    ],
     areas: ['Youth leadership', 'Community service', 'Mentorship'],
   },
   {
-    slug: 'ananta', category: 'Service · Humanitarian initiatives', title: 'ANANTA',
-    subtitle: 'Service that extends beyond borders.',
-    description: 'Nonprofit leadership and international humanitarian work supporting communities in need.',
-    visual: 'ananta', context: 'Co-founder · Director of Operations & Finance',
-    paragraphs: ['As a co-founder and Director of Operations & Finance at ANANTA, my work connected organizational leadership with international humanitarian initiatives. It has broadened my understanding of the practical work behind service: coordination, stewardship and sustained attention to community needs.', 'That experience continues to inform how I think about health equity and the responsibilities that come with building institutions and technologies.'],
-    areas: ['Humanitarian service', 'Nonprofit leadership', 'International community initiatives'],
+    slug: 'ananta', tier: 'initiative', category: 'Humanitarian service', title: 'ANANTA', period: 'Began December 2020', context: 'Co-founder · Director of Operations & Finance',
+    subtitle: 'Nonprofit operations behind international humanitarian work.',
+    description: 'Co-founded nonprofit supporting international humanitarian initiatives, including hygiene education for children in rural India.',
+    sections: [
+      { heading: 'The work', body: ['ANANTA supports international humanitarian initiatives, including hygiene education for children in rural India. I co-founded the organization and served as Director of Operations & Finance.'] },
+      { heading: 'My role', body: ['My responsibilities focused on operations, financial stewardship and fundraising coordination: the less visible work that allows service programs to run reliably.', 'The experience continues to shape how I think about health equity and the responsibility that comes with building institutions.'] },
+    ],
+    areas: ['Hygiene education', 'Nonprofit operations', 'Fundraising', 'International service'],
   },
 ];
 
 export const research: Project[] = [
   {
-    slug: 'regenerative-medicine', category: 'Research · Regenerative medicine', title: 'Regenerative medicine',
-    subtitle: 'Understanding how we can help tissue rebuild.',
-    description: 'Exploring tissue scaffolds, cellular behavior and the foundations of regenerative medicine at Penn State.',
-    visual: 'scaffold', context: 'Penn State · Brown & Ravnic laboratories',
-    paragraphs: ['My laboratory experience at Penn State has centered on questions in tissue engineering and regenerative medicine, with work through the Brown and Ravnic laboratories.', 'This experience has included PLLA-based tissue scaffolds, electrospinning, mesenchymal stem cells, angiogenesis and collagen scaffolding. These approaches connect material properties and cellular behavior to the broader question of how tissue can be supported as it regenerates.', 'A summer 2026 translational science fellowship at Penn State College of Medicine provided an opportunity to deepen my engagement with research and its connection to human health. Only public, approved project information is included here.'],
-    areas: ['PLLA-based scaffolds', 'Electrospinning', 'Mesenchymal stem cells', 'Angiogenesis', 'Collagen scaffolding'],
+    slug: 'regenerative-medicine', tier: 'research', category: 'Laboratory research', title: 'Regenerative medicine and tissue engineering', period: 'Since November 2021', context: 'Penn State · Brown and Ravnic laboratories',
+    subtitle: 'Biomaterial scaffolds that could help the body rebuild lost tissue.',
+    description: 'Research assistant work on PLLA-based tissue scaffolds, electrospinning, stem cell interactions and angiogenesis across Penn State biomedical engineering and plastic surgery research.',
+    sections: [
+      { heading: 'The scientific problem', body: ['Trauma, cancer surgery and disease can leave patients with tissue loss that current reconstructive options cannot fully replace. Tissue engineering asks whether a designed scaffold, combined with the right cells and blood supply, could help the body regenerate what was lost.'] },
+      { heading: 'The research approach', body: ['The laboratories I have worked with study how scaffold materials and structure influence cell behavior, and how engineered tissue can be integrated with surgical care. A central challenge is vascularization: new tissue needs a blood supply to survive.'] },
+      { heading: 'Methods I have worked with', body: ['My experience includes PLLA-based scaffolds made through thermally induced phase separation, near-field electrospinning, collagen scaffolds, mesenchymal stem cell interactions with scaffold materials, and approaches related to angiogenesis.'] },
+      { heading: 'My contribution', body: ['As an undergraduate research assistant, I took part in laboratory work across these projects and contributed to a review article on integrating surgery and tissue engineering, published in Minerva Surgery in 2024. Unpublished findings are not shared here.'] },
+      { heading: 'Clinical relevance', body: ['The long-term goal of this field is reconstructive care that restores tissue rather than only replacing it. That translational question, how a laboratory idea becomes something useful for patients, now guides my summer 2026 translational science fellowship at Penn State College of Medicine.'] },
+    ],
+    areas: ['PLLA scaffolds', 'Thermally induced phase separation', 'Near-field electrospinning', 'Mesenchymal stem cells', 'Angiogenesis', 'Collagen scaffolds'],
+    links: [{ label: 'Read the publication on PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/38088753/' }],
   },
   {
-    slug: 'early-inventions', category: 'Invention · Biomedical engineering', title: 'Early scientific inventions',
-    subtitle: 'Where a question about movement became an invention.',
-    description: 'Bringing magnetic levitation and computer vision together in a novel approach to shoe design.',
-    visual: 'invention', context: 'Regeneron ISEF · 2021',
-    paragraphs: ['An early question about foot mechanics led me to explore a shoe design incorporating magnetic levitation and computer vision-based pose estimation. The project connected an everyday problem with biomechanics, engineering and experimentation.', 'In 2021, the work received a Second Award in Biomedical Engineering at the Regeneron International Science and Engineering Fair. It was one chapter in three years of participation as an ISEF finalist.', 'The project helped shape my interest in building technologies around human health. Its experimental findings should not be interpreted as established clinical outcomes.'],
-    areas: ['Biomechanics', 'Magnetic levitation', 'Computer vision', 'Pose estimation'],
-    link: { label: 'Read the ISEF abstract', url: 'https://abstracts.societyforscience.org/Home/FullAbstract?projectId=20625' },
+    slug: 'early-inventions', tier: 'research', category: 'Invention case study', title: 'A shoe built around how we stand', period: '2019–2021', context: 'Regeneron ISEF · three-time finalist',
+    subtitle: 'Three years of science fair research on foot pain, magnetic levitation and computer vision.',
+    description: 'A multi-year project combining customizable magnetic levitation in footwear with computer vision pose estimation. Second Award in Biomedical Engineering at Regeneron ISEF 2021.',
+    photo: 'ankle', photoCaption: 'Annotated rear-foot photograph showing how an ankle angle can be measured from an image. It illustrates the research concept and is not a clinically validated measurement system.',
+    sections: [
+      { heading: 'The problem', body: ['I became interested in why ordinary shoes can contribute to foot pain. Two factors stood out: how well a shoe dampens ground reaction forces with each step, and how it supports the arch in people whose feet roll inward, known as overpronation.'] },
+      { heading: 'The approach', body: ['My idea was to place magnets within the sole so that opposing magnetic fields could add cushioning. In the first version, magnets sat in three areas of the sole chosen using published gait data and conversations with physicians.'] },
+      { heading: 'Research and development', body: ['Over three years, the project moved from a fixed design to a customizable one. By the third year, a computer vision system estimated the angle of the rear foot from an image, and that measurement guided where magnets were placed across the arch.', 'Testing combined simulated foot-drop trials with an accelerometer and feedback from people who wore the shoes. The official abstracts describe the methods and reported results. These were student science fair studies, not peer-reviewed clinical research.'] },
+      { heading: 'Recognition', body: ['I was a finalist at the International Science and Engineering Fair three times. In 2021 the Year 3 project received the Second Award in Biomedical Engineering at the Regeneron ISEF Grand Awards.'] },
+      { heading: 'Where it led', body: ['The project is where my interest in human movement, engineering and computer vision began. Those same questions run through my later interest in sports medicine and medical technology, and through the founding of SafeStride. The shoe itself remained a research prototype.'] },
+    ],
+    areas: ['Biomechanics', 'Magnetic levitation', 'Computer vision', 'Pose estimation', 'Ground reaction forces'],
+    links: [
+      { label: 'ISEF 2021 abstract', url: 'https://abstracts.societyforscience.org/Home/FullAbstract?projectId=20625' },
+      { label: 'ISEF 2019 abstract', url: 'https://abstracts.societyforscience.org/Home/FullAbstract?projectId=17937' },
+      { label: '2021 Grand Awards announcement', url: 'https://www.societyforscience.org/press-release/2021-regeneron-isef-grand-awards/' },
+      { label: 'Podcast interview on the project', url: 'https://www.youtube.com/watch?v=qzCihc7t3J4' },
+    ],
   },
 ];
 
-export const leadership = [
-  { title: 'Inaugural Presidential Internship', organization: 'Penn State University & College of Medicine', description: 'Working across university and College of Medicine leadership to advance academic and clinical collaboration. An opportunity to understand how institutional decisions can connect research, education and health.', period: 'Selected in 2024' },
-  { title: 'Lion Ambassador & New Member Education Chair', organization: 'Penn State', description: 'Representing the university and helping new members prepare for their role in its community. This work brought together communication, mentorship and a shared commitment to Penn State.', period: 'University leadership' },
-  { title: 'Health Equity Leadership Scholar', organization: 'Penn State', description: 'Exploring how leadership and a deeper understanding of inequity can inform a more thoughtful approach to human health.', period: 'Health & community' },
-  { title: 'STEM advocacy & science fair mentorship', organization: 'Society for Science & community outreach', description: 'Sharing the experience of scientific inquiry through guest speaking, outreach, mentorship and science fair judging.', period: 'Science communication' },
-  { title: 'Service, engineering & campus community', organization: 'FIRST Tech Challenge · THON · Schreyer Honors College', description: 'Earlier experiences in engineering team leadership, THON and alumni engagement, and honors college orientation helped shape how I work with teams and support others.', period: 'Foundations' },
+export type PublicationType = 'Journal article' | 'Honors thesis' | 'Science fair research';
+export type Publication = {
+  title: string; authors?: string[]; year?: string; venue: string; type: PublicationType;
+  doi?: string; url: string; summary: string;
+};
+
+// Bibliographic details checked against PubMed, Penn State University Libraries and Society for Science.
+export const publications: Publication[] = [
+  { type: 'Journal article', title: 'Ushering in the era of regenerative surgery', authors: ['Waldron OP', 'El-Mallah JC', 'Lochan D', 'Wen C', 'Landmesser ME', 'Asgardoon M', 'Dawes J', 'Horchler SN', 'Schlidt K', 'Agrawal S', 'Wang Y', 'Ravnic DJ'], year: '2024', venue: 'Minerva Surgery 79(2):166–182', doi: '10.23736/S2724-5691.23.10113-4', url: 'https://pubmed.ncbi.nlm.nih.gov/38088753/', summary: 'A review of how surgical techniques and tissue engineering can be brought together to address tissue loss and the limits of current reconstructive approaches.' },
+  { type: 'Honors thesis', title: 'First, Do No Harm - To Our Own: Addressing Physician Burnout Through the Ethics of Care', authors: ['Lochan D'], venue: 'Schreyer Honors College, Penn State University Libraries · Premedicine', url: 'https://honors.libraries.psu.edu/catalog/9848dql5550', summary: 'Applies the ethics of care to medical education, examining how burnout affects students, physicians and other providers, and proposing care-based reforms to training and institutional culture.' },
+  { type: 'Science fair research', title: 'A Step Towards Solving Foot Pain: A Novel Shoe with Customizable Magnetic Levitation to Reduce Ground Reaction Forces through Pronation-Targeted Computer Vision Pose Estimation, Year 3', authors: ['Lochan D'], year: '2021', venue: 'Regeneron ISEF · Biomedical Engineering · Second Award', url: 'https://abstracts.societyforscience.org/Home/FullAbstract?projectId=20625', summary: 'Computer vision estimates rear-foot pronation, which guides the placement of magnets in the sole for arch support and cushioning.' },
+  { type: 'Science fair research', title: 'A Step Towards Solving Foot Pain: A Revolutionary Shoe with Magnetic Levitation to Reduce Ground Reaction Force', authors: ['Lochan D'], year: '2019', venue: 'ISEF · Biomedical Engineering · Finalist', url: 'https://abstracts.societyforscience.org/Home/FullAbstract?projectId=17937', summary: 'The first version of the design, with magnets in three areas of the sole, tested against unmodified shoes using a simulated leg and an accelerometer.' },
 ];
 
-export const timeline = [
-  { period: '2026', title: 'Translational Science Fellowship', organization: 'Penn State College of Medicine', description: 'Summer fellowship connecting biomedical research and translational science.' },
-  { period: 'MD · 2029 anticipated', title: 'Medical education', organization: 'Penn State College of Medicine', description: 'Current medical student with interests in research, musculoskeletal health and emerging technologies.' },
-  { period: 'Since 2024', title: 'Founder & CEO', organization: 'SafeStride', description: 'Sports technology at the intersection of athlete history, artificial intelligence and sports medicine.' },
-  { period: '2024', title: 'Inaugural Presidential Intern', organization: 'Penn State', description: 'Collaboration across university and College of Medicine leadership.' },
-  { period: 'Undergraduate', title: 'Biochemistry & Molecular Biology', organization: 'Penn State · Schreyer Honors College', description: 'An undergraduate foundation in molecular science, research and university leadership.' },
-  { period: 'Research began Nov 2021', title: 'Research Assistant', organization: 'Penn State · Brown & Ravnic laboratories', description: 'Biomedical engineering and plastic surgery research involving tissue scaffolds, electrospinning and regenerative medicine.' },
-  { period: 'Initiative began Dec 2020', title: 'Co-founder · Operations & Finance', organization: 'ANANTA', description: 'Nonprofit leadership supporting international humanitarian initiatives and hygiene education for children in rural India.' },
-  { period: '2021', title: 'Second Award · Biomedical Engineering', organization: 'Regeneron ISEF', description: 'Recognized for a novel shoe incorporating magnetic levitation and computer vision-based pose estimation.' },
+export type MediaCategory = 'Podcasts & interviews' | 'Media coverage' | 'Scientific recognition' | 'Institutional announcements' | 'STEM outreach';
+export type MediaItem = { category: MediaCategory; title: string; organization: string; date?: string; description: string; url?: string; linkLabel?: string };
+
+export const podcast = {
+  title: 'Novel Shoe Design Using Magnetic Levitation and Machine Learning',
+  show: 'Drop the STEM Podcast', episode: 'Season 2, Episode 4', youtubeId: 'qzCihc7t3J4',
+  podcastUrl: 'https://podcasts.nu/avsnitt/drop-the-stem-podcast/24-novel-shoe-design-using-magnetic-levitation-and-machine-learning-dev-lochan-4GSxNm4dpr',
+  description: 'A conversation about my footwear invention, the research behind it and getting started in science.',
+};
+
+export const media: MediaItem[] = [
+  { category: 'Podcasts & interviews', title: podcast.title, organization: `${podcast.show} · ${podcast.episode}`, description: podcast.description, url: `https://www.youtube.com/watch?v=${podcast.youtubeId}`, linkLabel: 'Watch on YouTube' },
+  { category: 'Scientific recognition', title: '2021 Regeneron ISEF Grand Awards', organization: 'Society for Science', date: '2021', description: 'Second Award in Biomedical Engineering for the Year 3 magnetic levitation and computer vision footwear project.', url: 'https://www.societyforscience.org/press-release/2021-regeneron-isef-grand-awards/', linkLabel: 'Official announcement' },
+  { category: 'Media coverage', title: 'Virtual science fair coverage', organization: 'ABC27 News', description: 'Local television coverage of my science fair research.', url: 'https://www.abc27.com/local-news/virtual-science-fair-dev-lochan/', linkLabel: 'Read on abc27.com' },
+  { category: 'Institutional announcements', title: 'Selected as an inaugural Presidential Intern', organization: 'Penn State', date: '2024', description: 'My announcement of the first Presidential Internship connecting Penn State University and College of Medicine leadership.', url: 'https://www.linkedin.com/posts/devlochan_im-thrilled-and-honored-to-announce-that-activity-7197256766869389313-Y9AA', linkLabel: 'Read on LinkedIn' },
+  { category: 'STEM outreach', title: 'Guest speaking and science fair mentorship', organization: 'Society for Science and community outreach', description: 'Speaking to students, mentoring young researchers and judging science fairs.' },
 ];
+
+export type Leadership = { title: string; organization: string; period: string; points: string[]; photo?: PhotoKey; photoCaption?: string };
+
+export const featuredLeadership: Leadership = {
+  title: 'Inaugural Presidential Internship', organization: 'Penn State University and Penn State College of Medicine', period: 'Selected 2024',
+  points: [
+    'I was selected for the first Presidential Internship, working across Penn State University and College of Medicine leadership, including the Office of the President and the College of Medicine Dean.',
+    'The work centered on academic and clinical collaboration connected to the university’s strategic goal of transforming health through academic and clinical synergy.',
+    'I also contributed to stewardship, philanthropy and other institutional initiatives, which showed me how decisions at a university level shape research, education and care.',
+  ],
+  photo: 'seal', photoCaption: 'At Penn State during the Presidential Internship. Shared as personal photography; it does not imply endorsement by the university or any individual.',
+};
+
+export const leadership: Leadership[] = [
+  { title: 'Lion Ambassador · New Member Education Chair', organization: 'Penn State Student Alumni Corps', period: 'Joined 2023', points: ['Representing the university to visitors, alumni and donors.', 'As New Member Education Chair, preparing and mentoring new members for their role in the organization.'] },
+  { title: 'Health Equity Leadership Scholar', organization: 'Penn State', period: 'Undergraduate', points: ['A program exploring health equity, leadership and the institutional side of human health.'] },
+  { title: 'STEM advocacy and science fair mentorship', organization: 'Society for Science and community outreach', period: 'Ongoing', points: ['Guest speaking, youth STEM education, helping organize and judge science fairs, and supporting students starting their own research.'] },
+];
+
+export const otherLeadership = [
+  'FIRST Tech Challenge robotics, engineering and team leadership',
+  'Penn State THON, donor and alumni relations',
+  'Penn State Infusion',
+  'Schreyer Honors College orientation leadership',
+  'Undergraduate learning assistant',
+  'Community volunteering',
+];
+
+export const journey = [
+  { period: '2016–2021', title: 'Engineering, invention and discovery', items: ['FIRST Tech Challenge robotics and team leadership', 'Magnetic levitation footwear research', 'Computer vision and biomechanics', 'Founding IndiYouth and co-founding ANANTA'] },
+  { period: '2021', title: 'International recognition', items: ['Three-time ISEF finalist', 'Second Award in Biomedical Engineering, Regeneron ISEF'] },
+  { period: '2021–2025', title: 'Undergraduate research and leadership', items: ['Biochemistry and Molecular Biology, Schreyer Honors College', 'Research assistant, Brown and Ravnic laboratories, from November 2021', 'Lion Ambassadors and university leadership', 'Honors thesis on physician burnout and the ethics of care'] },
+  { period: '2024', title: 'Entrepreneurship and institutional leadership', items: ['Founded SafeStride', 'Inaugural Penn State Presidential Intern', 'Co-author, Minerva Surgery review'] },
+  { period: '2025–present', title: 'Medicine and translational work', items: ['Penn State College of Medicine, MD anticipated 2029', 'Summer 2026 translational science fellowship', 'Continuing to build SafeStride'] },
+];
+
+export type CvEntry = { title: string; org: string; period?: string; detail?: string };
+export const cv: { heading: string; entries: CvEntry[] }[] = [
+  { heading: 'Education', entries: [
+    { title: 'Doctor of Medicine (anticipated 2029)', org: 'Penn State College of Medicine', detail: 'Current medical student.' },
+    { title: 'B.S., Biochemistry and Molecular Biology', org: 'Penn State · Schreyer Honors College', detail: 'Honors thesis in Premedicine.' },
+  ] },
+  { heading: 'Current positions', entries: [
+    { title: 'Founder & CEO', org: 'SafeStride', period: 'Since 2024' },
+    { title: 'Translational Science Fellow', org: 'Penn State College of Medicine', period: 'Summer 2026' },
+  ] },
+  { heading: 'Research experience', entries: [
+    { title: 'Research Assistant', org: 'Penn State · Brown and Ravnic laboratories', period: 'From November 2021', detail: 'Tissue engineering and regenerative medicine: PLLA scaffolds, thermally induced phase separation, near-field electrospinning, mesenchymal stem cells, angiogenesis, collagen scaffolds.' },
+    { title: 'Independent science fair research', org: 'Magnetic levitation footwear and computer vision', period: '2019–2021' },
+  ] },
+  { heading: 'Entrepreneurship', entries: [
+    { title: 'Founder & CEO', org: 'SafeStride', period: 'Since 2024' },
+    { title: 'Co-founder · Director of Operations & Finance', org: 'ANANTA', period: 'From December 2020' },
+    { title: 'Founder · Executive Director · Senior Advisor', org: 'IndiYouth' },
+  ] },
+  { heading: 'Leadership', entries: [
+    { title: 'Inaugural Presidential Intern', org: 'Penn State University and College of Medicine', period: '2024' },
+    { title: 'Lion Ambassador · New Member Education Chair', org: 'Penn State Student Alumni Corps', period: 'Joined 2023' },
+    { title: 'Health Equity Leadership Scholar', org: 'Penn State' },
+    { title: 'Schreyer Honors College orientation leadership', org: 'Penn State' },
+  ] },
+  { heading: 'Selected honors and awards', entries: [
+    { title: 'Second Award, Biomedical Engineering', org: 'Regeneron ISEF', period: '2021' },
+    { title: 'Three-time ISEF finalist', org: 'Society for Science' },
+  ] },
+  { heading: 'Community involvement', entries: [
+    { title: 'STEM advocacy, guest speaking and science fair judging', org: 'Society for Science and community outreach' },
+    { title: 'THON, FIRST Tech Challenge, Penn State Infusion, learning assistant', org: 'Penn State and community' },
+  ] },
+];
+
+export type Article = { slug: string; title: string; description: string; date: string; readingMinutes: number; topic: string; author: string };
+// Writing stays hidden from navigation, sitemap and prerendering until an approved article is added here.
+export const articles: Article[] = [];
+export const writingEnabled = articles.length > 0;
 
 export function pageHead(title: string, description: string, path: string) {
-  const fullTitle = title === 'Home' ? 'Dev Lochan — Medicine, Science & Technology' : `${title} — Dev Lochan`;
+  const fullTitle = title === 'Home' ? 'Dev Lochan · Medicine, Research & Technology' : `${title} · Dev Lochan`;
   return {
     meta: [
       { title: fullTitle },

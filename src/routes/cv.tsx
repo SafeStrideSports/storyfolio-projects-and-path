@@ -1,6 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { timeline, pageHead } from '@/content/site';
-import { Experience, PageIntro } from '@/components/site/editorial';
+import { cv, pageHead, publications } from '@/content/site';
+import { PageIntro, Photo, PublicationItem } from '@/components/site/editorial';
 import publicCv from '@/assets/dev-public-cv.pdf.asset.json';
-export const Route = createFileRoute('/cv')({ head: () => pageHead('Curriculum Vitae', 'A selected professional timeline of Dev Lochan’s education, biomedical research, entrepreneurship and leadership.', '/cv'), component: CV });
-function CV() { return <div className="wrap"><PageIntro eyebrow="CURRICULUM VITAE" title={<>A path of<br /><em>continued discovery.</em></>} description="Selected education, research, entrepreneurship and leadership. A professional timeline, rather than the whole story." /><div className="cv-notice"><p className="eyebrow">PUBLIC DOCUMENT</p><p>Selected public CV · Updated December 2026</p><a href={publicCv.url} download="Dev-Lochan-Public-CV.pdf" className="text-link">Download public CV (PDF) <span aria-hidden="true">↓</span></a></div><div className="experience-list">{timeline.map(e => <Experience key={e.title} {...e} />)}</div></div>; }
+export const Route = createFileRoute('/cv')({ head: () => pageHead('CV', 'The professional record of Dev Lochan: education, research, publications, entrepreneurship, leadership and honors.', '/cv'), component: CV });
+function CV() {
+  return <>
+    <PageIntro eyebrow="Curriculum vitae" title="Professional record" description="Medical student at Penn State College of Medicine. Not a licensed physician." />
+    <div className="wrap cv-layout">
+      <aside className="cv-aside"><Photo name="medical" className="cv-photo" priority /><div className="cv-download"><p className="eyebrow">Public CV</p><p>One-page PDF · Updated December 2026</p><a href={publicCv.url} download="Dev-Lochan-Public-CV.pdf" className="button-primary">Download PDF <span aria-hidden="true">↓</span></a></div></aside>
+      <div className="cv-body">
+        {cv.map(sec => <section key={sec.heading} className="cv-section reveal"><h2>{sec.heading}</h2>{sec.entries.map(e => <div key={e.title + e.org} className="cv-entry"><span className="cv-period">{e.period ?? ''}</span><div><h3>{e.title}</h3><p className="organization">{e.org}</p>{e.detail && <p>{e.detail}</p>}</div></div>)}</section>)}
+        <section className="cv-section"><h2>Publications and academic work</h2><div className="pub-list">{publications.map(p => <PublicationItem key={p.title} pub={p} />)}</div></section>
+      </div>
+    </div>
+  </>;
+}

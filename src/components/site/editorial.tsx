@@ -1,34 +1,71 @@
 import { Link } from '@tanstack/react-router';
-import type { ReactNode } from 'react';
-import type { Project } from '@/content/site';
-import { Arrow } from './layout';
-import { photos } from '@/content/photos';
+import { useState, type ReactNode } from 'react';
+import type { Project, Publication, Leadership } from '@/content/site';
+import { podcast } from '@/content/site';
+import { Arrow, ExternalLink } from './layout';
+import { photos, type PhotoKey } from '@/content/photos';
 
-export function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: ReactNode; description: string }) {
-  return <div className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="intro-description">{description}</p></div>;
+export function PageIntro({ eyebrow, title, description, tone = 'light' }: { eyebrow: string; title: ReactNode; description?: string; tone?: 'light' | 'dark' }) {
+  return <div className={`page-intro tone-${tone}`}><div className="wrap"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{description && <p className="intro-description">{description}</p>}</div></div>;
 }
 
-export function Portrait({ compact = false }: { compact?: boolean }) {
-  const photo = compact ? photos.outdoor : photos.medical;
-  return <figure className={`portrait ${compact ? 'portrait-compact' : ''}`}><div className="portrait-photo"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchPriority="high" /></div><figcaption><span>Dev Lochan</span><span>Medical student · Researcher · Founder</span></figcaption></figure>;
+export function Photo({ name, caption, priority = false, className = '' }: { name: PhotoKey; caption?: string | undefined; priority?: boolean; className?: string }) {
+  const p = photos[name];
+  return <figure className={`photo ${className}`}><img src={p.src} alt={p.alt} width={p.width} height={p.height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" />{caption && <figcaption>{caption}</figcaption>}</figure>;
 }
 
-export function ProjectVisual({ project }: { project: Project }) {
-  return <div className={`project-visual visual-${project.visual}`} aria-hidden="true">
-    <span className="visual-top">{project.visual === 'stride' ? 'SPORTS MEDICINE × TECHNOLOGY' : project.visual === 'scaffold' ? 'PENN STATE · REGENERATIVE MEDICINE' : project.visual === 'invention' ? 'CURIOSITY, PUT INTO PRACTICE' : project.category.toUpperCase()}</span>
-    {project.visual === 'stride' ? <div className="stride-mark">SafeStride<span>Athlete history. In context.</span></div> : project.visual === 'scaffold' ? <div className="scaffold-type">The science<br />of <em>repair.</em></div> : project.visual === 'invention' ? <div className="invention-type">An idea.<br />A step <em>forward.</em></div> : <div className="project-wordmark">{project.title}</div>}
-    <span className="visual-bottom">{project.visual === 'scaffold' ? 'TISSUE ENGINEERING / TRANSLATIONAL SCIENCE' : project.visual === 'stride' ? 'SAFESTRIDE SPORTS' : project.context}</span>
+function projectPath(project: Project) { return project.tier === 'research' ? '/research/$slug' as const : '/ventures/$slug' as const; }
+
+export function ProjectCard({ project }: { project: Project }) {
+  return <article className={`project-card reveal ${project.photo ? 'has-photo' : 'type-only'}`}>
+    <Link to={projectPath(project)} params={{ slug: project.slug }} className="project-media" tabIndex={-1} aria-hidden="true">
+      {project.photo ? <img src={photos[project.photo].src} alt="" width={photos[project.photo].width} height={photos[project.photo].height} loading="lazy" /> : <span className="project-type"><span>{project.period}</span>{project.title}</span>}
+    </Link>
+    <div className="project-copy"><p className="eyebrow">{project.category} · {project.period}</p><h3><Link to={projectPath(project)} params={{ slug: project.slug }}>{project.title} <Arrow /></Link></h3><p>{project.description}</p></div>
+  </article>;
+}
+
+export function ProjectDetail({ project }: { project: Project }) {
+  const back = project.tier === 'research' ? { to: '/research' as const, label: 'All research' } : { to: '/ventures' as const, label: 'All ventures' };
+  return <article className="detail-page">
+    <div className={`detail-hero ${project.tier === 'flagship' ? 'tone-dark' : 'tone-light'}`}><div className="wrap">
+      <Link to={back.to} className="back-link">← {back.label}</Link>
+      <p className="eyebrow">{project.category} · {project.period}</p><h1>{project.title}</h1><p className="intro-description">{project.subtitle}</p>
+    </div></div>
+    <div className="wrap detail-body">
+      <aside><dl><dt>Role and context</dt><dd>{project.context}</dd><dt>Period</dt><dd>{project.period}</dd><dt>Focus</dt><dd><ul>{project.areas.map(a => <li key={a}>{a}</li>)}</ul></dd></dl>{project.links && <div className="detail-links">{project.links.map(l => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)}</div>}</aside>
+      <div className="detail-sections">
+        {project.photo && <Photo name={project.photo} caption={project.photoCaption} className={`detail-photo detail-photo-${project.photo}`} priority />}
+        {project.sections.map(s => <section key={s.heading} className="reveal"><h2>{s.heading}</h2>{s.body.map(b => <p key={b}>{b}</p>)}</section>)}
+      </div>
+    </div>
+    <div className="wrap page-end"><Link to={back.to} className="text-link">{back.label} <Arrow /></Link><Link to="/contact" className="text-link">Get in touch <Arrow /></Link></div>
+  </article>;
+}
+
+export function Authors({ authors }: { authors: string[] }) {
+  return <p className="authors">{authors.map((a, i) => <span key={a}>{a === 'Lochan D' ? <strong>{a}</strong> : a}{i < authors.length - 1 ? ', ' : ''}</span>)}</p>;
+}
+
+export function PublicationItem({ pub }: { pub: Publication }) {
+  return <article className="publication reveal">
+    <div className="pub-meta"><span className="pub-type">{pub.type}</span>{pub.year && <span>{pub.year}</span>}</div>
+    <div><h3>{pub.title}</h3>{pub.authors && pub.authors.length > 1 && <Authors authors={pub.authors} />}<p className="pub-venue">{pub.venue}</p><p className="pub-summary">{pub.summary}</p>
+      <div className="pub-links"><ExternalLink href={pub.url}>{pub.type === 'Journal article' ? 'PubMed' : 'Official source'}</ExternalLink>{pub.doi && <ExternalLink href={`https://doi.org/${pub.doi}`}>DOI {pub.doi}</ExternalLink>}</div></div>
+  </article>;
+}
+
+export function LeadershipItem({ item }: { item: Leadership }) {
+  return <article className="lead-item reveal"><p className="eyebrow">{item.period}</p><div><h3>{item.title}</h3><p className="organization">{item.organization}</p>{item.points.map(p => <p key={p}>{p}</p>)}</div></article>;
+}
+
+export function PodcastFeature({ compact = false }: { compact?: boolean }) {
+  const [playing, setPlaying] = useState(false);
+  return <div className={`podcast ${compact ? 'podcast-compact' : ''}`}>
+    <div className="video-frame">
+      {playing ? <iframe src={`https://www.youtube-nocookie.com/embed/${podcast.youtubeId}?autoplay=1&rel=0`} title={`${podcast.show}, ${podcast.episode}`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+        : <button type="button" className="video-poster" onClick={() => setPlaying(true)} aria-label={`Play ${podcast.show}, ${podcast.episode}`}><img src={`https://i.ytimg.com/vi/${podcast.youtubeId}/hqdefault.jpg`} alt="" width={480} height={360} loading="lazy" /><span className="play-mark" aria-hidden="true">▶</span></button>}
+    </div>
+    <div className="podcast-copy"><p className="eyebrow">{podcast.show} · {podcast.episode}</p><h3>{podcast.title}</h3><p>{podcast.description}</p><div className="pub-links"><ExternalLink href={`https://www.youtube.com/watch?v=${podcast.youtubeId}`}>YouTube</ExternalLink><ExternalLink href={podcast.podcastUrl}>Podcast listing</ExternalLink></div></div>
   </div>;
-}
-
-export function ProjectCard({ project, kind }: { project: Project; kind: 'research' | 'ventures' }) {
-  return <article className="project-card"><Link to={kind === 'research' ? '/research/$slug' : '/ventures/$slug'} params={{ slug: project.slug }} className="project-image-link" aria-label={`Explore ${project.title}`}><ProjectVisual project={project} /></Link><div className="project-card-copy"><p className="eyebrow">{project.category}</p><Link to={kind === 'research' ? '/research/$slug' : '/ventures/$slug'} params={{ slug: project.slug }} className="project-title"><h3>{project.title}</h3><Arrow /></Link><p>{project.description}</p></div></article>;
-}
-
-export function Experience({ title, organization, description, period }: { title: string; organization: string; description: string; period: string }) {
-  return <article className="experience"><p className="eyebrow">{period}</p><div><h3>{title}</h3><p className="organization">{organization}</p><p>{description}</p></div></article>;
-}
-
-export function ProjectDetail({ project, kind }: { project: Project; kind: 'research' | 'ventures' }) {
-  return <div className="wrap detail-page"><Link to={kind === 'research' ? '/research' : '/ventures'} className="back-link">← All {kind}</Link><PageIntro eyebrow={project.category} title={project.title} description={project.subtitle} /><ProjectVisual project={project} /><div className="detail-body"><aside><p className="eyebrow">Context</p><p>{project.context}</p><p className="eyebrow areas-heading">Areas of focus</p><ul>{project.areas.map(area => <li key={area}>{area}</li>)}</ul></aside><div className="prose">{project.paragraphs.map(p => <p key={p}>{p}</p>)}{project.link && <a className="text-link" href={project.link.url} target="_blank" rel="noreferrer">{project.link.label} <Arrow /></a>}</div></div><div className="page-end"><Link to={kind === 'research' ? '/research' : '/ventures'} className="text-link">Explore more {kind} <Arrow /></Link><Link to="/contact" className="text-link">Start a conversation <Arrow /></Link></div></div>;
 }
